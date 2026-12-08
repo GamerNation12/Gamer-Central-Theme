@@ -871,9 +871,14 @@ body .wpforms-form .wpforms-field-name .wpforms-field-block input {
 }
 
 .nav-login-link svg {
-    width: 20px;
-    height: 20px;
-    display: block;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    flex-shrink: 0 !important;
+    display: block !important;
 }
 
 /* 404 Page */
