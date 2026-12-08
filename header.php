@@ -41,14 +41,14 @@
                 )
             );
             ?>
-            <a href="<?php echo esc_url( wp_login_url( home_url( '/' ) ) ); ?>" class="nav-login-link" title="<?php echo esc_attr( is_user_logged_in() ? 'Logout' : 'Login' ); ?>">
+            <a href="https://gamer-central.site.je/login" class="nav-login-link" title="Login">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="12" cy="8" r="7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M5 21c1.4 3 4.4 5 8 5s6.6-2 8-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M10.5 2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span class="login-text"><?php echo esc_html( is_user_logged_in() ? 'Logout' : 'Login' ); ?></span>
+                <span class="login-text">Login</span>
             </a>
         </nav>
     </header>
