@@ -848,3 +848,247 @@ body .wpforms-form .wpforms-field-name .wpforms-field-block input {
 .widget_search {
     display: none !important;
 }
+
+/* Nav login link */
+.nav-login-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--gamer-primary);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: var(--gamer-radius);
+    font-weight: 600;
+    font-size: 14px;
+    margin-left: 16px;
+    transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
+}
+
+.nav-login-link:hover {
+    background: var(--gamer-accent);
+    transform: translateY(-2px);
+}
+
+.nav-login-link svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* 404 Page */
+.error-404 {
+    padding: 60px 24px;
+}
+
+.error-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.error-avatar {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 24px;
+    background: var(--gamer-surface);
+    border: 2px solid var(--gamer-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.error-avatar svg {
+    width: 48px;
+    height: 48px;
+    color: var(--gamer-primary);
+}
+
+.error-title {
+    font-size: 96px;
+    font-weight: 900;
+    color: var(--gamer-primary);
+    margin: 0 0 12px;
+    line-height: 1;
+    letter-spacing: -4px;
+}
+
+.error-subtitle {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+
+.error-description {
+    font-size: 16px;
+    color: #9ca3af;
+    margin: 0 0 32px;
+    line-height: 1.6;
+}
+
+.error-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--gamer-radius);
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all var(--transition-speed) ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.45);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--gamer-border);
+    color: #f3f4f6;
+}
+
+.btn-outline:hover {
+    border-color: var(--gamer-primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.login-link {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Mobile improvements */
+@media (max-width: 768px) {
+    .site {
+        padding: 16px;
+    }
+
+    .site-header {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .site-title a {
+        font-size: 24px;
+    }
+
+    .site-description {
+        font-size: 14px;
+    }
+
+    .main-navigation {
+        position: relative;
+    }
+
+    .main-navigation ul {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        margin-top: 16px;
+    }
+
+    .main-navigation a {
+        display: block;
+        text-align: center;
+        padding: 10px 0;
+        width: 100%;
+    }
+
+    .nav-login-link {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+        margin-top: 12px;
+    }
+
+    .content-area,
+    .widget-area {
+        float: none;
+        width: 100%;
+    }
+
+    .widget, .hentry, .post-card, article {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .home-title {
+        font-size: 28px;
+    }
+
+    .home-lead {
+        font-size: 16px;
+    }
+
+    .error-404 {
+        padding: 40px 16px;
+    }
+
+    .error-title {
+        font-size: 64px;
+    }
+
+    .error-subtitle {
+        font-size: 22px;
+    }
+
+    .error-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site {
+        padding: 12px;
+    }
+
+    .site-header {
+        padding: 16px;
+    }
+
+    .site-title a {
+        font-size: 22px;
+    }
+
+    .error-title {
+        font-size: 56px;
+    }
+
+    .error-subtitle {
+        font-size: 20px;
+    }
+
+    .widget, .hentry, .post-card, article {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+}
