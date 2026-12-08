@@ -850,10 +850,16 @@ body .wpforms-form .wpforms-field-name .wpforms-field-block input {
 }
 
 /* Nav login link */
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
 .nav-login-link {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 8px;
     padding: 10px 16px;
     background: var(--gamer-primary);
@@ -881,6 +887,14 @@ body .wpforms-form .wpforms-field-name .wpforms-field-block input {
     max-height: 20px !important;
     flex-shrink: 0 !important;
     display: block !important;
+    fill: currentColor !important;
+    color: #ffffff !important;
+    transition: color var(--transition-speed) ease;
+}
+
+.nav-login-link:hover svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
 }
 
 .nav-login-link .login-text {
