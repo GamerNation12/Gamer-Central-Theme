@@ -1722,7 +1722,8 @@ body.light .filter-chip.active {
     overflow: hidden;
     background: #000;
     border: 1px solid var(--gamer-border);
-    aspect-ratio: 16 / 9;
+    height: 420px;
+    width: 100%;
 }
 
 .video-player {
@@ -1736,19 +1737,7 @@ body.light .filter-chip.active {
     height: 100%;
     border: 0;
     border-radius: 0;
-}
-
-.video-player-overlay {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
-    opacity: 0;
-    transition: opacity var(--transition-speed) ease;
-    pointer-events: none;
-}
-
-.video-player-wrap:hover .video-player-overlay {
-    opacity: 1;
+    display: block;
 }
 
 .video-watch-title {
