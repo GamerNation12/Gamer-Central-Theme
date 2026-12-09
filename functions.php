@@ -465,11 +465,7 @@ register_deactivation_hook( __FILE__, function() {
  */
 add_action( 'init', 'my_yt_add_rewrite_rules' );
 function my_yt_add_rewrite_rules() {
-    add_rewrite_rule(
-        '^my-youtube-videos/watch/([^/]+)/?$',
-        'index.php?my_yt_watch=$matches[1]',
-        'top'
-    );
+    add_rewrite_rule( '^watch/([^/]+)/?$', 'index.php?my_yt_watch=$matches[1]', 'top' );
     add_rewrite_rule( '^account/?$', 'index.php?pagename=account', 'top' );
     add_rewrite_tag( '%my_yt_watch%', '([^&]+)' );
 }
