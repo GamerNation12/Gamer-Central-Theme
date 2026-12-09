@@ -186,7 +186,7 @@ function gamer_central_breadcrumbs() {
     $before      = '<span class="breadcrumb-current">';
     $after       = '</span>';
 
-    if ( ! is_home() && ! is_front_page() || is_paged() ) {
+    if ( ( ! is_home() && ! is_front_page() ) || is_paged() ) {
         echo '<nav class="breadcrumb-trail"><ul class="breadcrumbs">';
 
         global $post;
@@ -198,8 +198,9 @@ function gamer_central_breadcrumbs() {
         } elseif ( is_singular() && ! is_attachment() ) {
             if ( get_post_type() != 'post' ) {
                 $post_type = get_post_type_object( get_post_type() );
-                $slug      = $post_type->rewrite;
-                printf( '<li><a href="%1$s">%2$s</a></li> ' . $delimiter . ' ', $homeLink . '/' . $slug['slug'] . '/', $post_type->labels->singular_name );
+                if ( $post_type && ! empty( $post_type->rewrite['slug'] ) ) {
+                    printf( '<li><a href="%1$s">%2$s</a></li> ' . $delimiter . ' ', $homeLink . '/' . $post_type->rewrite['slug'] . '/', $post_type->labels->singular_name );
+                }
             }
             if ( get_post_type() == 'post' ) {
                 printf( '<li><a href="%1$s">%2$s</a></li> ' . $delimiter . ' ', get_post_type_archive_link( 'post' ), 'Blog' );
@@ -207,7 +208,9 @@ function gamer_central_breadcrumbs() {
             printf( '<li> ' . $before . '%3$s' . $after . ' </li>', get_permalink(), get_the_title(), get_the_title() );
         } elseif ( is_attachment() ) {
             $parent = get_post( $post->post_parent );
-            echo '<li><a href="' . get_permalink( $parent ) . '">' . get_the_title( $parent ) . '</a></li> ' . $delimiter . ' ';
+            if ( $parent ) {
+                echo '<li><a href="' . esc_url( get_permalink( $parent ) ) . '">' . esc_html( get_the_title( $parent ) ) . '</a></li> ' . $delimiter . ' ';
+            }
             printf( '<li> ' . $before . '%s' . $after . ' </li>', get_the_title() );
         } elseif ( is_page() && !$post->post_parent ) {
             printf( '<li> ' . $before . '%s' . $after . ' </li>', get_the_title() );
@@ -215,13 +218,16 @@ function gamer_central_breadcrumbs() {
             $parent_id  = $post->post_parent;
             $breadcrumbs = array();
             while ( $parent_id ) {
-                $page      = get_page( $parent_id );
+                $page = get_page( $parent_id );
+                if ( ! $page ) {
+                    break;
+                }
                 $breadcrumbs[] = get_the_permalink( $page ) . '||' . get_the_title( $page );
                 $parent_id = $page->post_parent;
             }
             $breadcrumbs = array_reverse( $breadcrumbs );
             foreach ( $breadcrumbs as $crumb ) {
-                list( $url, $title ) = explode( '||', $crumb );
+                list( $url, $title ) = explode( '||', $crumb, 2 );
                 printf( '<li><a href="%s">%s</a></li> ' . $delimiter . ' ', esc_url( $url ), esc_html( $title ) );
             }
             printf( '<li> ' . $before . '%s' . $after . ' </li>', get_the_title() );
