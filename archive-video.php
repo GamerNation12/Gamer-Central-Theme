@@ -8,19 +8,46 @@ get_header();
 $option_key = 'my_yt_saved_videos_' . md5( 'UCdg6l1t3cU2-DAjmxTitw8A' );
 $videos     = get_option( $option_key, array() );
 $columns    = max( 1, min( 4, (int) get_option( 'gc_home_videos_columns', 3 ) ) );
+
+$total_views = 0;
+$total_likes = 0;
+foreach ( $videos as $video ) {
+    $total_views += intval( $video['views'] ?? 0 );
+    $total_likes += intval( $video['likes'] ?? 0 );
+}
 ?>
 
 <div id="primary" class="content-area">
     <main id="main" class="site-main">
         <header class="video-archive-header">
+            <div class="video-archive-badge">
+                <span class="badge-dot"></span>
+                <span class="badge-text">Channel Videos</span>
+            </div>
             <h1 class="video-archive-title">Videos</h1>
-            <p class="video-archive-desc">Latest gaming videos, walkthroughs, and highlights.</p>
+            <p class="video-archive-desc">Latest gaming videos, walkthroughs, and highlights from Minecraft Gamer Nation.</p>
+            <div class="video-archive-stats">
+                <div class="stat-item">
+                    <span class="stat-value"><?php echo esc_html( count( $videos ) ); ?></span>
+                    <span class="stat-label">Videos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value"><?php echo esc_html( my_yt_format_count( $total_views ) ); ?></span>
+                    <span class="stat-label">Total Views</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value"><?php echo esc_html( my_yt_format_count( $total_likes ) ); ?></span>
+                    <span class="stat-label">Total Likes</span>
+                </div>
+            </div>
         </header>
 
         <?php if ( empty( $videos ) ) : ?>
             <div class="no-videos">
-                <p>No videos synced yet. Go to Settings &rarr; My YouTube Videos to fetch your videos.</p>
-                <a href="<?php echo esc_url( admin_url( 'options-general.php?page=my-yt-videos-settings' ) ); ?>" class="btn btn-primary">Sync Videos Now</a>
+                <div class="empty-icon">&#128247;</div>
+                <h3 class="empty-title">No videos yet</h3>
+                <p class="empty-desc">Sync your YouTube channel to display videos here.</p>
+                <a href="<?php echo esc_url( admin_url( 'options-general.php?page=my-yt-videos-settings' ) ); ?>" class="btn btn-primary">Fetch Videos Now</a>
             </div>
         <?php else : ?>
             <div class="video-grid archive-grid">
