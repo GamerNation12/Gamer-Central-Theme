@@ -475,6 +475,17 @@ function my_yt_flush_rewrite_rules() {
 }
 
 add_filter( 'template_include', 'my_yt_watch_template' );
+add_filter( 'template_include', 'my_yt_videos_page_template' );
+function my_yt_videos_page_template( $template ) {
+    $videos_page = (int) get_option( 'gc_videos_page', 0 );
+    if ( $videos_page > 0 && is_page( $videos_page ) ) {
+        $archive = locate_template( 'archive-video.php' );
+        if ( $archive ) {
+            return $archive;
+        }
+    }
+    return $template;
+}
 function my_yt_watch_template( $template ) {
     $video_id = get_query_var( 'my_yt_watch' );
     if ( empty( $video_id ) ) {
