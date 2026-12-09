@@ -41,14 +41,25 @@
                 )
             );
             ?>
-            <a href="https://gamer-central.site.je/login" class="nav-login-link" title="Login">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="8" r="7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M5 21c1.4 3 4.4 5 8 5s6.6-2 8-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M10.5 2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="login-text">Login</span>
-            </a>
+            <?php if ( is_user_logged_in() ) : ?>
+                <a href="<?php echo esc_url( home_url( '/account/' ) ); ?>" class="nav-account-link" title="Account">
+                    <span class="nav-account-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="nav-account-text"><?php echo esc_html( wp_get_current_user()->display_name ); ?></span>
+                </a>
+            <?php else : ?>
+                <a href="<?php echo esc_url( wp_login_url( home_url( '/account/' ) ) ); ?>" class="nav-login-link" title="Login">
+                    <span class="nav-login-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="login-text">Login</span>
+                </a>
+            <?php endif; ?>
         </nav>
     </header>

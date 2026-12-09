@@ -8,6 +8,11 @@ function gamer_central_setup() {
     add_theme_support( 'title-tag' );
     add_theme_support( 'post-thumbnails' );
 
+    if ( ! get_option( 'gc_rewrite_flushed', false ) ) {
+        flush_rewrite_rules();
+        update_option( 'gc_rewrite_flushed', true );
+    }
+
     register_nav_menus(
         array(
             'menu-1' => esc_html__( 'Primary', 'gamer-central' ),
@@ -465,6 +470,7 @@ function my_yt_add_rewrite_rules() {
         'index.php?my_yt_watch=$matches[1]',
         'top'
     );
+    add_rewrite_rule( '^account/?$', 'index.php?pagename=account', 'top' );
     add_rewrite_tag( '%my_yt_watch%', '([^&]+)' );
 }
 
@@ -482,6 +488,19 @@ function my_yt_videos_page_template( $template ) {
         $archive = locate_template( 'archive-video.php' );
         if ( $archive ) {
             return $archive;
+        }
+    }
+    return $template;
+}
+add_filter( 'template_include', 'gamer_central_account_template' );
+function gamer_central_account_template( $template ) {
+    $is_account_page = is_page_template( 'account.php' )
+        || ( is_page( 'account' ) && ! get_query_var( 'my_yt_watch' ) )
+        || ( get_query_var( 'pagename' ) === 'account' && ! get_query_var( 'my_yt_watch' ) );
+    if ( $is_account_page ) {
+        $account = locate_template( 'account.php' );
+        if ( $account ) {
+            return $account;
         }
     }
     return $template;
@@ -573,9 +592,9 @@ function my_yt_watch_template( $template ) {
             </div>
             <h1 class="video-watch-title"><?php echo esc_html( $video['title'] ); ?></h1>
             <div class="video-watch-stats">
-                <span class="video-stat" title="Views">&#128065; <?php echo esc_html( my_yt_format_count( $video['views'] ?? 0 ) ); ?></span>
-                <span class="video-stat" title="Likes">&#128077; <?php echo esc_html( my_yt_format_count( $video['likes'] ?? 0 ) ); ?></span>
-                <span class="video-stat" title="Comments">&#128172; <?php echo esc_html( my_yt_format_count( count( $comments ) ) ); ?></span>
+                <span class="video-stat" title="Views"><span class="stat-icon stat-views"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg></span> <?php echo esc_html( my_yt_format_count( $video['views'] ?? 0 ) ); ?></span>
+                <span class="video-stat" title="Likes"><span class="stat-icon stat-likes"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.8 10.7c.3-.3.8-.3 1.1 0l1.9 1.9c.4.4 1 .4 1.4 0l1.9-1.9c.3-.3.8-.3 1.1 0 1.1 1.1 2.9 1.8 4.9 1.8 1.9 0 3.8-.8 4.9-1.8.3-.3.8-.3 1.1 0l1.9 1.9A1 1 0 0121 12c0 1.4-.4 2.8-1.2 3.8-.3.3-.8.3-1.1 0l-1.9-1.9c-.4-.4-1-.4-1.4 0l-1.9 1.9c-.3.3-.8.3-1.1 0-1-1-2.9-1.8-4.9-1.8s-3.8.8-4.9 1.8c-.4.4-1 .4-1.4 0l-1.9-1.9c-.3-.3-.3-.8 0-1.1s.3-.8 1.1-0l1.9 1.9c.4.4 1 .4 1.4 0l1.9-1.9c.4-.4 1-.4 1.4 0 1.9-1.9 3.2-3.2 3.2-3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <?php echo esc_html( my_yt_format_count( $video['likes'] ?? 0 ) ); ?></span>
+                <span class="video-stat" title="Comments"><span class="stat-icon stat-comments"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 00-.9 3.8 8.5 8.5 0 01-7.6 8c-1.8 0-3.5-.7-4.8-1.9L8 17l5-5 1.9-1.9a8.3 8.3 0 00.9-3.8c0-1.6-.5-3.1-1.4-4.2M5 19c-.7 0-1.3-.3-1.7-.8l-1.7-1.7c-.5-.5-.5-1.4 0-1.9l1.7-1.7c.5-.5 1.4-.5 1.9 0l1.7 1.7c.5.5.5 1.4 0 1.9-.4.4-1 .8-1.7.8M16 3l1.7 1.7c.5.5 1.4.5 1.9 0l1.7-1.7c.5-.5.5-1.4 0-1.9-.4-.4-1-.8-1.7-.8l-1.7 1.7c-.5.5-.5 1.4 0 1.9-.4.4-1 .4-1.9 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <?php echo esc_html( my_yt_format_count( count( $comments ) ) ); ?></span>
             </div>
             <div class="video-watch-date"><?php echo esc_html( $video['published'] ); ?></div>
             <div class="video-watch-actions">
@@ -604,7 +623,7 @@ function my_yt_watch_template( $template ) {
                                     <?php endif; ?>
                                 </div>
                                 <div class="video-comment-text"><?php echo esc_html( $c['text'] ); ?></div>
-                                <div class="video-comment-likes">&#128077; <?php echo esc_html( my_yt_format_count( $c['likes'] ?? 0 ) ); ?></div>
+                                <div class="video-comment-likes"><span class="stat-icon stat-likes"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.8 10.7c.3-.3.8-.3 1.1 0l1.9 1.9c.4.4 1 .4 1.4 0l1.9-1.9c.3-.3.8-.3 1.1 0 1.1 1.1 2.9 1.8 4.9 1.8 1.9 0 3.8-.8 4.9-1.8.3-.3.8-.3 1.1 0l1.9 1.9A1 1 0 0121 12c0 1.4-.4 2.8-1.2 3.8-.3.3-.8.3-1.1 0l-1.9-1.9c-.4-.4-1-.4-1.4 0l-1.9 1.9c-.3.3-.8.3-1.1 0-1-1-2.9-1.8-4.9-1.8s-3.8.8-4.9 1.8c-.4.4-1 .4-1.4 0l-1.9-1.9c-.3-.3-.3-.8 0-1.1s.3-.8 1.1-0l1.9 1.9c.4.4 1 .4 1.4 0l1.9-1.9c.4-.4 1-.4 1.4 0 1.9-1.9 3.2-3.2 3.2-3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <?php echo esc_html( my_yt_format_count( $c['likes'] ?? 0 ) ); ?></div>
                             </div>
                         </div>
                         <?php if ( ! empty( $c['replies'] ) ): ?>
