@@ -142,47 +142,7 @@ body.light .main-navigation a:hover {
 
 /* Breadcrumbs */
 .breadcrumb-trail {
-    margin: 16px 0;
-    padding: 0;
-}
-
-.breadcrumbs {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-}
-
-.breadcrumbs li {
-    display: inline;
-    font-size: 14px;
-    color: #9ca3af;
-}
-
-.breadcrumbs li a {
-    color: var(--gamer-primary);
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.breadcrumbs li a:hover {
-    color: var(--gamer-accent);
-    text-decoration: underline;
-}
-
-.breadcrumb-current {
-    color: #f3f4f6;
-    font-weight: 600;
-}
-
-/* Separator between breadcrumb items */
-.breadcrumbs li + li::before {
-    content: '/';
-    margin: 0 6px;
-    color: #4b5563;
+    display: none;
 }
 
 .content-area {

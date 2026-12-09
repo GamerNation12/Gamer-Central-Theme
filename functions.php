@@ -181,17 +181,16 @@ function gamer_central_schema() {
 add_action( 'wp_head', 'gamer_central_schema' );
 
 function gamer_central_breadcrumbs() {
-    $delimiter   = '&rsaquo;';
-    $home        = 'Home';
-    $before      = '<span class="breadcrumb-current">';
-    $after       = '</span>';
+    $home   = 'Home';
+    $before = '<span class="breadcrumb-current" aria-current="page">';
+    $after  = '</span>';
 
     if ( ( ! is_home() && ! is_front_page() ) || is_paged() ) {
-        echo '<nav class="breadcrumb-trail"><ul class="breadcrumbs">';
+        echo '<div class="breadcrumb-trail" aria-label="Breadcrumbs"><ul class="breadcrumbs">';
 
         global $post;
         $homeLink = home_url( '/' );
-        echo '<li><a href="' . esc_url( $homeLink ) . '">' . esc_html( $home ) . '</a></li> ' . $delimiter . ' ';
+        echo '<li><a href="' . esc_url( $homeLink ) . '">' . esc_html( $home ) . '</a></li>';
 
         if ( is_archive() ) {
             echo '<li>' . $before . post_type_archive_title( '', false ) . $after . '</li>';
