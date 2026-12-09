@@ -101,9 +101,7 @@ function gamer_central_seo() {
     <meta name="description" content="<?php echo esc_attr( $desc ); ?>">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#090d16">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Cache-Control" content="public, max-age=300">
     <meta property="og:title" content="<?php echo esc_attr( $title ); ?>">
     <meta property="og:description" content="<?php echo esc_attr( $desc ); ?>">
     <meta property="og:type" content="<?php echo esc_attr( $type ); ?>">
@@ -237,7 +235,7 @@ function gamer_central_breadcrumbs() {
 }
 
 function gamer_central_cache_control() {
-    header( 'Cache-Control: no-cache, must-revalidate' );
-    header( 'Expires: 0' );
+    header( 'Cache-Control: public, max-age=300' );
+    header( 'Expires: ' . gmdate( 'D, d M Y H:i:s \G\M\T', time() + 300 ) );
 }
 add_action( 'wp', 'gamer_central_cache_control' );

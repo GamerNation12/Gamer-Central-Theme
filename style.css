@@ -21,7 +21,7 @@ Text Domain: gamer-central
 }
 
 /* Smooth Global Animations & Transitions */
-* {
+a, button, input, .widget, .hentry, .post-card, article, .main-navigation a, .site-title a {
     transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease, transform 0.25s ease;
 }
 
