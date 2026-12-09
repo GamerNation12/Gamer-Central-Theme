@@ -240,31 +240,505 @@ function gamer_central_cache_control() {
 }
 add_action( 'wp', 'gamer_central_cache_control' );
 
-function gamer_central_post_types() {
-    $labels = array(
-        'name'               => __( 'Videos', 'gamer-central' ),
-        'singular_name'      => __( 'Video', 'gamer-central' ),
-        'add_new'            => __( 'Add New', 'gamer-central' ),
-        'add_new_item'       => __( 'Add New Video', 'gamer-central' ),
-        'edit_item'          => __( 'Edit Video', 'gamer-central' ),
-        'new_item'           => __( 'New Video', 'gamer-central' ),
-        'view_item'          => __( 'View Video', 'gamer-central' ),
-        'search_items'       => __( 'Search Videos', 'gamer-central' ),
-        'not_found'          => __( 'No videos found', 'gamer-central' ),
-        'not_found_in_trash' => __( 'No videos found in Trash', 'gamer-central' ),
-    );
+/* ============================================================================
+   My YouTube Videos (combined into theme)
+   Fetches channel videos via YouTube Data API v3, provides [my_youtube_videos]
+   shortcode and a dedicated watch page.
+   ============================================================================ */
 
-    $args = array(
-        'labels'              => $labels,
-        'public'              => true,
-        'has_archive'         => true,
-        'rewrite'             => array( 'slug' => 'videos' ),
-        'supports'            => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ),
-        'show_in_rest'        => true,
-        'menu_icon'           => 'dashicons-video-alt2',
-        'menu_position'       => 5,
-    );
+if ( ! function_exists( 'my_yt_format_count' ) ) :
+    /**
+     * Helper to format large numbers cleanly (e.g. 1250 -> 1.3K)
+     */
+    function my_yt_format_count( $num ) {
+        $num = intval( $num );
+        if ( $num >= 1000000 ) {
+            return round( $num / 1000000, 1 ) . 'M';
+        }
+        if ( $num >= 1000 ) {
+            return round( $num / 1000, 1 ) . 'K';
+        }
+        return number_format_i18n( $num );
+    }
+endif;
 
-    register_post_type( 'video', $args );
+if ( ! function_exists( 'my_yt_fetch_all_videos_api' ) ) :
+    /**
+     * Fetch all videos + statistics (views, likes, comments) via YouTube Data API v3
+     */
+    function my_yt_fetch_all_videos_api( $channel_id ) {
+        $api_key = trim( get_option( 'my_yt_api_key', '' ) );
+        if ( empty( $api_key ) ) {
+            return new WP_Error( 'missing_key', 'Please enter and save your YouTube Data API v3 Key first.' );
+        }
+
+        $exclude_live = get_option( 'my_yt_exclude_live', '1' );
+        $prefix       = ( '1' === $exclude_live ) ? 'UULF' : 'UU';
+        $playlist_id  = $prefix . substr( $channel_id, 2 );
+
+        $videos     = array();
+        $page_token = '';
+
+        do {
+            $url = add_query_arg( array(
+                'part'       => 'snippet',
+                'playlistId' => $playlist_id,
+                'maxResults' => 50,
+                'pageToken'  => $page_token,
+                'key'        => $api_key,
+            ), 'https://www.googleapis.com/youtube/v3/playlistItems' );
+
+            $response = wp_remote_get( $url, array( 'timeout' => 15 ) );
+            if ( is_wp_error( $response ) ) {
+                return $response;
+            }
+
+            $body = json_decode( wp_remote_retrieve_body( $response ), true );
+            if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
+                $err_msg = isset( $body['error']['message'] ) ? $body['error']['message'] : 'YouTube API error.';
+                return new WP_Error( 'api_error', $err_msg );
+            }
+
+            if ( ! empty( $body['items'] ) ) {
+                foreach ( $body['items'] as $item ) {
+                    $snippet  = $item['snippet'];
+                    $video_id = isset( $snippet['resourceId']['videoId'] ) ? $snippet['resourceId']['videoId'] : '';
+
+                    if ( empty( $video_id ) || 'Private video' === $snippet['title'] || 'Deleted video' === $snippet['title'] ) {
+                        continue;
+                    }
+
+                    $videos[ $video_id ] = array(
+                        'id'        => $video_id,
+                        'title'     => $snippet['title'],
+                        'published' => date_i18n( get_option( 'date_format' ), strtotime( $snippet['publishedAt'] ) ),
+                        'views'     => 0,
+                        'likes'     => 0,
+                        'comments'  => 0,
+                    );
+                }
+            }
+
+            $page_token = isset( $body['nextPageToken'] ) ? $body['nextPageToken'] : '';
+        } while ( ! empty( $page_token ) );
+
+        $video_ids = array_keys( $videos );
+        $chunks    = array_chunk( $video_ids, 50 );
+
+        foreach ( $chunks as $chunk ) {
+            $stats_url = add_query_arg( array(
+                'part' => 'statistics',
+                'id'   => implode( ',', $chunk ),
+                'key'  => $api_key,
+            ), 'https://www.googleapis.com/youtube/v3/videos' );
+
+            $stats_response = wp_remote_get( $stats_url, array( 'timeout' => 15 ) );
+            if ( ! is_wp_error( $stats_response ) && 200 === wp_remote_retrieve_response_code( $stats_response ) ) {
+                $stats_body = json_decode( wp_remote_retrieve_body( $stats_response ), true );
+                if ( ! empty( $stats_body['items'] ) ) {
+                    foreach ( $stats_body['items'] as $stat_item ) {
+                        $vid_id = $stat_item['id'];
+                        $stats  = isset( $stat_item['statistics'] ) ? $stat_item['statistics'] : array();
+                        if ( isset( $videos[ $vid_id ] ) ) {
+                            $videos[ $vid_id ]['views']    = isset( $stats['viewCount'] ) ? intval( $stats['viewCount'] ) : 0;
+                            $videos[ $vid_id ]['likes']    = isset( $stats['likeCount'] ) ? intval( $stats['likeCount'] ) : 0;
+                            $videos[ $vid_id ]['comments'] = isset( $stats['commentCount'] ) ? intval( $stats['commentCount'] ) : 0;
+                        }
+                    }
+                }
+            }
+        }
+
+        $videos     = array_values( $videos );
+        $option_key = 'my_yt_saved_videos_' . md5( $channel_id );
+        update_option( $option_key, $videos, false );
+
+        return $videos;
+    }
+endif;
+
+if ( ! function_exists: 'my_yt_channel_videos_shortcode' ) :
+    /**
+     * Shortcode output: [my_youtube_videos]
+     */
+    function my_yt_channel_videos_shortcode( $atts ) {
+        $atts = shortcode_atts( array(
+            'channel_id' => 'UCdg6l1t3cU2-DAjmxTitw8A',
+            'count'      => 0,
+            'columns'    => 3,
+        ), $atts, 'my_youtube_videos' );
+
+        $channel_id = sanitize_text_field( $atts['channel_id'] );
+        $count      = intval( $atts['count'] );
+        $columns    = max( 1, min( 4, intval( $atts['columns'] ) ) );
+
+        $option_key = 'my_yt_saved_videos_' . md5( $channel_id );
+        $videos     = get_option( $option_key, array() );
+
+        if ( empty( $videos ) ) {
+            return '<p>No videos synced yet. Go to Settings &rarr; My YouTube Videos in WordPress to fetch your videos.</p>';
+        }
+
+        if ( $count > 0 ) {
+            $videos = array_slice( $videos, 0, $count );
+        }
+
+        ob_start();
+        ?>
+        <div class="my-yt-grid">
+            <?php foreach ( $videos as $video ) : ?>
+                <div class="my-yt-card">
+                    <div class="my-yt-embed">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>"
+                            title="<?php echo esc_attr( $video['title'] ); ?>"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="my-yt-info">
+                        <h4 class="my-yt-title">
+                            <a href="<?php echo esc_url( home_url( user_trailingslashit( 'my-youtube-videos/watch/' . $video['id'] ) ) ); ?>">
+                                <?php echo esc_html( $video['title'] ); ?>
+                            </a>
+                        </h4>
+                        <div class="my-yt-stats">
+                            <span title="Views">&#128065; <?php echo esc_html( my_yt_format_count( $video['views'] ?? 0 ) ); ?></span>
+                            <span title="Likes">&#128077; <?php echo esc_html( my_yt_format_count( $video['likes'] ?? 0 ) ); ?></span>
+                            <span title="Comments">&#128172; <?php echo esc_html( my_yt_format_count( $video['comments'] ?? 0 ) ); ?></span>
+                        </div>
+                        <div class="my-yt-date"><?php echo esc_html( $video['published'] ); ?></div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <?php
+        return ob_get_clean();
+    }
+    add_shortcode( 'my_youtube_videos', 'my_yt_channel_videos_shortcode' );
+endif;
+
+/**
+ * Background Auto-Sync Schedule (Every 6 Hours)
+ */
+add_filter( 'cron_schedules', function( $schedules ) {
+    $schedules['my_yt_six_hours'] = array(
+        'interval' => 6 * HOUR_IN_SECONDS,
+        'display'  => 'Every 6 Hours',
+    );
+    return $schedules;
+} );
+
+add_action( 'my_yt_auto_sync_event', function() {
+    if ( '1' === get_option( 'my_yt_auto_sync', '1' ) ) {
+        my_yt_fetch_all_videos_api( 'UCdg6l1t3cU2-DAjmxTitw8A' );
+    }
+} );
+
+function my_yt_manage_cron_schedule() {
+    $enabled   = ( '1' === get_option( 'my_yt_auto_sync', '1' ) );
+    $timestamp = wp_next_scheduled( 'my_yt_auto_sync_event' );
+
+    if ( $enabled && ! $timestamp ) {
+        wp_schedule_event( time(), 'my_yt_six_hours', 'my_yt_auto_sync_event' );
+    } elseif ( ! $enabled && $timestamp ) {
+        wp_unschedule_event( $timestamp, 'my_yt_auto_sync_event' );
+    }
 }
-add_action( 'init', 'gamer_central_post_types' );
+add_action( 'init', 'my_yt_manage_cron_schedule' );
+
+register_deactivation_hook( __FILE__, function() {
+    $timestamp = wp_next_scheduled( 'my_yt_auto_sync_event' );
+    if ( $timestamp ) {
+        wp_unschedule_event( $timestamp, 'my_yt_auto_sync_event' );
+    }
+} );
+
+/**
+ * Dedicated video watch page: /my-youtube-videos/watch/{video-id}/
+ */
+add_action( 'init', 'my_yt_add_rewrite_rules' );
+function my_yt_add_rewrite_rules() {
+    add_rewrite_rule(
+        '^my-youtube-videos/watch/([^/]+)/?$',
+        'index.php?my_yt_watch=$matches[1]',
+        'top'
+    );
+    add_rewrite_tag( '%my_yt_watch%', '([^&]+)' );
+}
+
+register_activation_hook( __FILE__, 'my_yt_flush_rewrite_rules' );
+function my_yt_flush_rewrite_rules() {
+    my_yt_add_rewrite_rules();
+    flush_rewrite_rules();
+}
+
+add_filter( 'template_include', 'my_yt_watch_template' );
+function my_yt_watch_template( $template ) {
+    $video_id = get_query_var( 'my_yt_watch' );
+    if ( empty( $video_id ) ) {
+        return $template;
+    }
+
+    $api_key   = trim( get_option( 'my_yt_api_key', '' ) );
+    $option_key = 'my_yt_saved_videos_' . md5( 'UCdg6l1t3cU2-DAjmxTitw8A' );
+    $videos     = get_option( $option_key, array() );
+    $video      = null;
+    foreach ( $videos as $v ) {
+        if ( isset( $v['id'] ) && $v['id'] === $video_id ) {
+            $video = $v;
+            break;
+        }
+    }
+
+    if ( ! $video ) {
+        return $template;
+    }
+
+    $comments   = array();
+    $comment_err = '';
+    if ( ! empty( $api_key ) ) {
+        $c_url = add_query_arg( array(
+            'part'      => 'snippet,replies',
+            'videoId'   => $video_id,
+            'maxResults'=> 100,
+            'order'     => 'time',
+            'key'       => $api_key,
+        ), 'https://www.googleapis.com/youtube/v3/commentThreads' );
+
+        $c_response = wp_remote_get( $c_url, array( 'timeout' => 15 ) );
+        if ( ! is_wp_error( $c_response ) && 200 === wp_remote_retrieve_response_code( $c_response ) ) {
+            $c_body = json_decode( wp_remote_retrieve_body( $c_response ), true );
+            if ( ! empty( $c_body['items'] ) ) {
+                foreach ( $c_body['items'] as $item ) {
+                    $top    = $item['snippet']['topLevelComment']['snippet'];
+                    $replies = array();
+                    if ( ! empty( $item['replies']['comments'] ) ) {
+                        foreach ( $item['replies']['comments'] as $r ) {
+                            $rs = $r['snippet'];
+                            $replies[] = array(
+                                'author'      => $rs['authorDisplayName'] ?? '',
+                                'author_image'=> $rs['authorProfileImageUrl'] ?? '',
+                                'text'        => $rs['textDisplay'] ?? '',
+                                'likes'       => isset( $rs['likeCount'] ) ? intval( $rs['likeCount'] ) : 0,
+                                'date'        => $rs['publishedAt'] ?? '',
+                            );
+                        }
+                    }
+                    $comments[] = array(
+                        'author'     => $top['authorDisplayName'] ?? '',
+                        'author_image'=> $top['authorProfileImageUrl'] ?? '',
+                        'text'       => $top['textDisplay'] ?? '',
+                        'likes'      => isset( $top['likeCount'] ) ? intval( $top['likeCount'] ) : 0,
+                        'date'       => $top['publishedAt'] ?? '',
+                        'replies'    => $replies,
+                    );
+                }
+            }
+        } else {
+            $comment_err = 'Unable to load YouTube comments.';
+        }
+    } else {
+        $comment_err = 'YouTube API key not configured. Comments unavailable.';
+    }
+
+    ob_start();
+    ?>
+    <div class="my-yt-watch">
+        <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="my-yt-back">&larr; Back to videos</a>
+        <div class="my-yt-card">
+            <div class="my-yt-watch-embed">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>?rel=0"
+                    title="<?php echo esc_attr( $video['title'] ); ?>"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <h1 class="my-yt-watch-title"><?php echo esc_html( $video['title'] ); ?></h1>
+            <div class="my-yt-watch-stats">
+                <span title="Views">&#128065; <?php echo esc_html( my_yt_format_count( $video['views'] ?? 0 ) ); ?></span>
+                <span title="Likes">&#128077; <?php echo esc_html( my_yt_format_count( $video['likes'] ?? 0 ) ); ?></span>
+                <span title="Comments">&#128172; <?php echo esc_html( my_yt_format_count( count( $comments ) ) ); ?></span>
+            </div>
+            <div class="my-yt-watch-date"><?php echo esc_html( $video['published'] ); ?></div>
+            <div class="my-yt-watch-actions">
+                <a href="<?php echo esc_url( 'https://www.youtube.com/watch?v=' . $video['id'] ); ?>" target="_blank" rel="noopener noreferrer" class="my-yt-button">Watch on YouTube</a>
+                <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="my-yt-button secondary">Back to Videos</a>
+            </div>
+
+            <?php if ( $comment_err ): ?>
+                <div class="comment-error"><?php echo esc_html( $comment_err ); ?></div>
+            <?php endif; ?>
+
+            <div class="my-yt-comments" id="my-yt-comments">
+                <h3>Comments <span style="font-weight:400;font-size:14px;color:#9ca3af;">(<?php echo esc_html( count( $comments ) ); ?>)</span></h3>
+                <?php if ( empty( $comments ) ): ?>
+                    <p class="no-comments">No comments yet.</p>
+                <?php else: ?>
+                    <?php foreach ( $comments as $c ): ?>
+                        <div class="my-yt-comment">
+                            <img src="<?php echo esc_url( $c['author_image'] ?: 'https://secure.gravatar.com/avatar/?d=mp' ); ?>" alt="" class="my-yt-comment-avatar" />
+                            <div class="my-yt-comment-body">
+                                <div class="my-yt-comment-header">
+                                    <span class="my-yt-comment-author"><?php echo esc_html( $c['author'] ); ?></span>
+                                    <span class="my-yt-comment-date"><?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $c['date'] ) ) ); ?></span>
+                                    <?php if ( ! empty( $c['replies'] ) ): ?>
+                                        <span class="my-yt-comment-replies"><?php echo esc_html( count( $c['replies'] ) ); ?> replies</span>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="my-yt-comment-text"><?php echo esc_html( $c['text'] ); ?></div>
+                                <div class="my-yt-comment-likes">&#128077; <?php echo esc_html( my_yt_format_count( $c['likes'] ?? 0 ) ); ?></div>
+                            </div>
+                        </div>
+                        <?php if ( ! empty( $c['replies'] ) ): ?>
+                            <div class="my-yt-reply">
+                                <?php foreach ( $c['replies'] as $r ): ?>
+                                    <div class="my-yt-comment" style="padding:10px 0;border-bottom:none;background:rgba(255,255,255,0.03);border-radius:var(--gamer-radius);margin-top:8px;">
+                                        <img src="<?php echo esc_url( $r['author_image'] ?: 'https://secure.gravatar.com/avatar/?d=mp' ); ?>" alt="" class="my-yt-comment-avatar" style="width:36px;height:36px;" />
+                                        <div class="my-yt-comment-body" style="margin-left:8px;">
+                                            <div class="my-yt-comment-header" style="margin-bottom:4px;">
+                                                <span class="my-yt-comment-author" style="font-size:13px;"><?php echo esc_html( $r['author'] ); ?></span>
+                                                <span class="my-yt-comment-date" style="font-size:11px;"><?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $r['date'] ) ) ); ?></span>
+                                            </div>
+                                            <div class="my-yt-comment-text" style="font-size:13px;"><?php echo esc_html( $r['text'] ); ?></div>
+                                            <div class="my-yt-comment-likes" style="font-size:11px;">&#128077; <?php echo esc_html( my_yt_format_count( $r['likes'] ?? 0 ) ); ?></div>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+    <?php
+    echo ob_get_clean();
+    exit;
+}
+
+/**
+ * Add Settings Page under Settings -> My YouTube Videos
+ */
+add_action( 'admin_menu', function() {
+    add_options_page(
+        'My YouTube Videos Settings',
+        'My YouTube Videos',
+        'manage_options',
+        'my-yt-videos-settings',
+        'my_yt_render_settings_page'
+    );
+} );
+
+add_action( 'admin_init', function() {
+    register_setting( 'my_yt_settings_group', 'my_yt_api_key', 'sanitize_text_field' );
+    register_setting( 'my_yt_settings_group', 'my_yt_exclude_live', 'sanitize_text_field' );
+    register_setting( 'my_yt_settings_group', 'my_yt_auto_sync', 'sanitize_text_field' );
+    register_setting( 'my_yt_settings_group', 'gc_videos_page', 'absint' );
+    register_setting( 'my_yt_settings_group', 'gc_home_videos_count', 'absint' );
+    register_setting( 'my_yt_settings_group', 'gc_home_videos_columns', 'absint' );
+} );
+
+function my_yt_render_settings_page() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+
+    $channel_id = 'UCdg6l1t3cU2-DAjmxTitw8A';
+    $message    = '';
+
+    if ( isset( $_POST['my_yt_sync_now'] ) && check_admin_referer( 'my_yt_sync_action' ) ) {
+        $result = my_yt_fetch_all_videos_api( $channel_id );
+        if ( is_wp_error( $result ) ) {
+            $message = '<div class="notice notice-error"><p>' . esc_html( $result->get_error_message() ) . '</p></div>';
+        } else {
+            $message = '<div class="notice notice-success"><p>Success! Saved ' . count( $result ) . ' videos with updated views, likes, and comments.</p></div>';
+        }
+    }
+
+    $saved_videos = get_option( 'my_yt_saved_videos_' . md5( $channel_id ), array() );
+    $exclude_live = get_option( 'my_yt_exclude_live', '1' );
+    $auto_sync    = get_option( 'my_yt_auto_sync', '1' );
+    ?>
+    <div class="wrap">
+        <h1>My YouTube Channel Videos</h1>
+        <?php echo $message; ?>
+
+        <form method="post" action="options.php">
+            <?php settings_fields( 'my_yt_settings_group' ); ?>
+            <table class="form-table">
+                <tr>
+                    <th scope="row"><label for="my_yt_api_key">YouTube Data API v3 Key</label></th>
+                    <td>
+                        <input type="text" id="my_yt_api_key" name="my_yt_api_key" value="<?php echo esc_attr( get_option( 'my_yt_api_key', '' ) ); ?>" class="regular-text" placeholder="AIzaSy..." />
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Exclude Live Streams</th>
+                    <td>
+                        <label>
+                            <input type="checkbox" name="my_yt_exclude_live" value="1" <?php checked( '1', $exclude_live ); ?> />
+                            Only show regular uploaded videos (hide past and upcoming live streams)
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Auto-Fetch New Videos</th>
+                    <td>
+                        <label>
+                            <input type="checkbox" name="my_yt_auto_sync" value="1" <?php checked( '1', $auto_sync ); ?> />
+                            Automatically check for new videos and update view/like/comment counts every 6 hours
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="gc_videos_page">Videos Page</label></th>
+                    <td>
+                        <select name="gc_videos_page" id="gc_videos_page" class="regular-text">
+                            <option value="0"><?php esc_html_e( 'None (use /videos/)', 'gamer-central' ); ?></option>
+                            <?php
+                            $pages = get_pages( array( 'sort_column' => 'post_title', 'sort_order' => 'ASC' ) );
+                            $selected_page = (int) get_option( 'gc_videos_page', 0 );
+                            foreach ( $pages as $page ) :
+                                ?>
+                                <option value="<?php echo esc_attr( $page->ID ); ?>" <?php selected( $selected_page, $page->ID ); ?>>
+                                    <?php echo esc_html( $page->post_title ); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p class="description">Choose which page displays your video archive.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="gc_home_videos_count">Home Page Videos</label></th>
+                    <td>
+                        <input type="number" name="gc_home_videos_count" id="gc_home_videos_count" value="<?php echo esc_attr( (int) get_option( 'gc_home_videos_count', 0 ) ); ?>" min="0" size="5" />
+                        <p class="description">Number of videos to show on the home page (0 to hide).</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="gc_home_videos_columns">Home Page Columns</label></th>
+                    <td>
+                        <select name="gc_home_videos_columns" id="gc_home_videos_columns">
+                            <option value="2" <?php selected( (int) get_option( 'gc_home_videos_columns', 3 ), 2 ); ?>>2 columns</option>
+                            <option value="3" <?php selected( (int) get_option( 'gc_home_videos_columns', 3 ), 3 ); ?>>3 columns</option>
+                            <option value="4" <?php selected( (int) get_option( 'gc_home_videos_columns', 3 ), 4 ); ?>>4 columns</option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+            <?php submit_button( 'Save Settings' ); ?>
+        </form>
+
+        <hr />
+        <h2>Sync Videos (Currently Stored: <?php echo count( $saved_videos ); ?>)</h2>
+        <p>Click below to immediately pull new videos and refresh stats.</p>
+        <form method="post">
+            <?php wp_nonce_field( 'my_yt_sync_action' ); ?>
+            <input type="submit" name="my_yt_sync_now" class="button button-primary" value="Fetch All Videos Now" />
+        </form>
+    </div>
+    <?php
+}

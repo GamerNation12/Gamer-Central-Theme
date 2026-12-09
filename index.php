@@ -4,6 +4,23 @@ get_header();
 
 <?php if ( function_exists( 'gamer_central_breadcrumbs' ) ) : gamer_central_breadcrumbs(); endif; ?>
 
+<?php
+$home_video_count = (int) get_option( 'gc_home_videos_count', 0 );
+if ( $home_video_count > 0 ) :
+    ?>
+    <section class="home-videos">
+        <header class="home-videos-header">
+            <h2 class="home-videos-title">Latest Videos</h2>
+            <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="home-videos-all">View All Videos &rarr;</a>
+        </header>
+        <div class="home-videos-grid">
+            <?php echo do_shortcode( '[my_youtube_videos count=' . $home_video_count . ' columns=' . (int) get_option( 'gc_home_videos_columns', 3 ) . ']' ); ?>
+        </div>
+    </section>
+    <?php
+endif;
+?>
+
 <div id="primary" class="content-area">
     <main id="main" class="site-main">
         <?php

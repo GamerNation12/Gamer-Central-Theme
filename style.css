@@ -1372,3 +1372,105 @@ body.light .video-category {
         grid-template-columns: 1fr;
     }
 }
+
+/* Home page videos section */
+.home-videos {
+    margin: 48px 0;
+    padding: 32px 0;
+    border-top: 1px solid var(--gamer-border);
+    border-bottom: 1px solid var(--gamer-border);
+}
+
+.home-videos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.home-videos-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #f3f4f6;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.home-videos-all {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gamer-primary);
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid var(--gamer-border);
+    border-radius: 8px;
+    transition: all var(--transition-speed) ease;
+}
+
+.home-videos-all:hover {
+    border-color: var(--gamer-primary);
+    color: #fff;
+    background: var(--gamer-primary);
+}
+
+.home-videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+body.light .home-videos {
+    border-color: #e2e8f0;
+}
+
+body.light .home-videos-title {
+    color: #0f172a;
+}
+
+@media (max-width: 640px) {
+    .home-videos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Filter chips on videos page */
+.video-filters {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-chip {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--gamer-border);
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: all var(--transition-speed) ease;
+    background: var(--gamer-bg);
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+    border-color: var(--gamer-primary);
+    color: #fff;
+    background: var(--gamer-primary);
+}
+
+body.light .filter-chip {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #64748b;
+}
+
+body.light .filter-chip:hover,
+body.light .filter-chip.active {
+    border-color: #3b82f6;
+    color: #fff;
+    background: #3b82f6;
+}
