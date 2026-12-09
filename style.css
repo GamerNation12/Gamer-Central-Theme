@@ -1123,3 +1123,252 @@ body .wpforms-form .wpforms-field-name .wpforms-field-block input {
         margin-bottom: 16px;
     }
 }
+
+/* Video Archive */
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #f3f4f6;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+}
+
+.page-description {
+    color: #9ca3af;
+    margin: 0;
+    font-size: 16px;
+}
+
+.video-archive {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.video-card {
+    background: var(--gamer-surface);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.6);
+    border-color: var(--gamer-primary);
+}
+
+.video-thumbnail {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+}
+
+.video-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 48px;
+    background: #111827;
+}
+
+.video-duration {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.video-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.video-category {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gamer-accent);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.video-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f3f4f6;
+    margin: 0 0 10px;
+    line-height: 1.3;
+}
+
+.video-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.video-title a:hover {
+    color: var(--gamer-primary);
+}
+
+.video-meta {
+    display: flex;
+    gap: 12px;
+    color: #9ca3af;
+    font-size: 13px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.video-excerpt {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 16px;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all var(--transition-speed) ease;
+    border: 1px solid transparent;
+    align-self: flex-start;
+}
+
+.btn-primary {
+    background: var(--gamer-primary);
+    color: #fff;
+    border-color: var(--gamer-primary);
+}
+
+.btn-primary:hover {
+    background: var(--gamer-accent);
+    border-color: var(--gamer-accent);
+}
+
+.video-pagination {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.video-pagination .nav-links {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.video-pagination .page-numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--gamer-border);
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all var(--transition-speed) ease;
+}
+
+.video-pagination .page-numbers.current,
+.video-pagination .page-numbers:hover {
+    background: var(--gamer-primary);
+    border-color: var(--gamer-primary);
+    color: #fff;
+}
+
+.no-videos {
+    text-align: center;
+    padding: 60px 24px;
+    color: #9ca3af;
+}
+
+body.light .video-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #0f172a;
+}
+
+body.light .video-card:hover {
+    border-color: #3b82f6;
+}
+
+body.light .page-title {
+    color: #0f172a;
+}
+
+body.light .page-description {
+    color: #64748b;
+}
+
+body.light .video-title {
+    color: #0f172a;
+}
+
+body.light .video-meta,
+body.light .video-excerpt {
+    color: #64748b;
+}
+
+body.light .video-category {
+    color: #3b82f6;
+}
+
+@media (max-width: 640px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+}

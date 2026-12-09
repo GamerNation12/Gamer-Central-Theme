@@ -239,3 +239,32 @@ function gamer_central_cache_control() {
     header( 'Expires: ' . gmdate( 'D, d M Y H:i:s \G\M\T', time() + 300 ) );
 }
 add_action( 'wp', 'gamer_central_cache_control' );
+
+function gamer_central_post_types() {
+    $labels = array(
+        'name'               => __( 'Videos', 'gamer-central' ),
+        'singular_name'      => __( 'Video', 'gamer-central' ),
+        'add_new'            => __( 'Add New', 'gamer-central' ),
+        'add_new_item'       => __( 'Add New Video', 'gamer-central' ),
+        'edit_item'          => __( 'Edit Video', 'gamer-central' ),
+        'new_item'           => __( 'New Video', 'gamer-central' ),
+        'view_item'          => __( 'View Video', 'gamer-central' ),
+        'search_items'       => __( 'Search Videos', 'gamer-central' ),
+        'not_found'          => __( 'No videos found', 'gamer-central' ),
+        'not_found_in_trash' => __( 'No videos found in Trash', 'gamer-central' ),
+    );
+
+    $args = array(
+        'labels'              => $labels,
+        'public'              => true,
+        'has_archive'         => true,
+        'rewrite'             => array( 'slug' => 'videos' ),
+        'supports'            => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ),
+        'show_in_rest'        => true,
+        'menu_icon'           => 'dashicons-video-alt2',
+        'menu_position'       => 5,
+    );
+
+    register_post_type( 'video', $args );
+}
+add_action( 'init', 'gamer_central_post_types' );
