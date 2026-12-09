@@ -1474,3 +1474,511 @@ body.light .filter-chip.active {
     color: #fff;
     background: #3b82f6;
 }
+
+/* ===== Video Archive Page ===== */
+.video-archive-header {
+    margin-bottom: 32px;
+}
+
+.video-archive-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #f3f4f6;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+}
+
+.video-archive-desc {
+    color: #9ca3af;
+    margin: 0;
+    font-size: 17px;
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.video-card {
+    background: var(--gamer-surface);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 45px -12px rgba(0, 0, 0, 0.55);
+    border-color: var(--gamer-primary);
+}
+
+.video-thumb-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.video-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--transition-speed) ease;
+}
+
+.video-card:hover .video-thumb {
+    transform: scale(1.03);
+}
+
+.video-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    background: var(--gamer-primary);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    opacity: 0.95;
+    transition: all var(--transition-speed) ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
+}
+
+.video-card:hover .video-play-btn {
+    background: var(--gamer-accent);
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.45);
+}
+
+.video-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+}
+
+.video-card:hover .video-gradient {
+    opacity: 1;
+}
+
+.video-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.video-card-category {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gamer-accent);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.video-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f3f4f6;
+    margin: 0 0 12px;
+    line-height: 1.3;
+}
+
+.video-card-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.video-card-title a:hover {
+    color: var(--gamer-primary);
+}
+
+.video-card-stats {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.video-card-date {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: auto;
+}
+
+/* ===== Video Watch Page ===== */
+.video-watch-page {
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 0 24px;
+}
+
+.video-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f3f4f6;
+    background: var(--gamer-bg);
+    border: 1px solid var(--gamer-border);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all var(--transition-speed) ease;
+}
+
+.video-back:hover {
+    background: var(--gamer-border);
+    color: #fff;
+}
+
+.video-watch-card {
+    background: var(--gamer-surface);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    padding: 32px;
+    box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.video-player-wrap {
+    position: relative;
+    margin-bottom: 24px;
+    border-radius: var(--gamer-radius);
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--gamer-border);
+    aspect-ratio: 16 / 9;
+}
+
+.video-player {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.video-player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+}
+
+.video-player-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+    pointer-events: none;
+}
+
+.video-player-wrap:hover .video-player-overlay {
+    opacity: 1;
+}
+
+.video-watch-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #f3f4f6;
+    margin: 0 0 14px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.video-watch-stats {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.video-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.video-watch-date {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 24px;
+}
+
+.video-watch-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.video-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all var(--transition-speed) ease;
+    border: none;
+    cursor: pointer;
+}
+
+.video-btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
+}
+
+.video-btn-primary:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.45);
+}
+
+.video-btn-secondary {
+    color: #f3f4f6;
+    background: transparent;
+    border: 1px solid var(--gamer-border);
+    box-shadow: none;
+}
+
+.video-btn-secondary:hover {
+    border-color: var(--gamer-primary);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.video-comment-error {
+    font-size: 14px;
+    color: #ef4444;
+    padding: 12px 16px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: var(--gamer-radius);
+    margin-bottom: 24px;
+}
+
+.video-comments {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gamer-border);
+}
+
+.video-comments-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f3f4f6;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.video-comments-count {
+    font-weight: 400;
+    font-size: 15px;
+    color: #9ca3af;
+}
+
+.video-comment {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--gamer-border);
+    transition: background var(--transition-speed) ease;
+}
+
+.video-comment:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--gamer-radius);
+}
+
+.video-comment:last-child {
+    border-bottom: none;
+}
+
+.video-comment-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--gamer-border);
+    border: 1px solid var(--gamer-border);
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.video-comment-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.video-comment-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.video-comment-author {
+    font-weight: 600;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.video-comment-date {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.video-comment-replies {
+    font-size: 12px;
+    color: var(--gamer-accent);
+    margin-left: auto;
+}
+
+.video-comment-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #e5e7eb;
+    white-space: pre-wrap;
+    margin-bottom: 6px;
+}
+
+.video-comment-likes {
+    font-size: 12px;
+    color: #6b7280;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.video-comment-replies-wrap {
+    margin-left: 58px;
+    border-left: 1px solid var(--gamer-border);
+    padding-left: 18px;
+}
+
+.video-no-comments {
+    font-size: 14px;
+    color: #9ca3af;
+    padding: 32px 0;
+    text-align: center;
+}
+
+body.light .video-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #0f172a;
+}
+
+body.light .video-card:hover {
+    border-color: #3b82f6;
+}
+
+body.light .video-archive-title {
+    color: #0f172a;
+}
+
+body.light .video-archive-desc {
+    color: #64748b;
+}
+
+body.light .video-card-title {
+    color: #0f172a;
+}
+
+body.light .video-card-stats,
+body.light .video-card-date {
+    color: #64748b;
+}
+
+body.light .video-watch-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #0f172a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.light .video-watch-title {
+    color: #0f172a;
+}
+
+body.light .video-watch-stats,
+body.light .video-watch-date {
+    color: #64748b;
+}
+
+body.light .video-comment:hover {
+    background: #f8fafc;
+}
+
+body.light .video-comment-text {
+    color: #334155;
+}
+
+body.light .video-comment-author {
+    color: #0f172a;
+}
+
+body.light .video-back {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #0f172a;
+}
+
+body.light .video-back:hover {
+    background: #e2e8f0;
+}
+
+@media (max-width: 640px) {
+    .archive-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .video-watch-page {
+        padding: 0 16px;
+    }
+
+    .video-watch-card {
+        padding: 20px;
+    }
+
+    .video-watch-title {
+        font-size: 24px;
+    }
+
+    .video-watch-actions {
+        flex-direction: column;
+    }
+
+    .video-btn {
+        width: 100%;
+    }
+}

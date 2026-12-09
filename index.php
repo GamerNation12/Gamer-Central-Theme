@@ -7,6 +7,9 @@ get_header();
 <?php
 $home_video_count = (int) get_option( 'gc_home_videos_count', 0 );
 if ( $home_video_count > 0 ) :
+    $option_key = 'my_yt_saved_videos_' . md5( 'UCdg6l1t3cU2-DAjmxTitw8A' );
+    $videos     = array_slice( get_option( $option_key, array() ), 0, $home_video_count );
+    $columns    = max( 1, min( 4, (int) get_option( 'gc_home_videos_columns', 3 ) ) );
     ?>
     <section class="home-videos">
         <header class="home-videos-header">
@@ -14,7 +17,25 @@ if ( $home_video_count > 0 ) :
             <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="home-videos-all">View All Videos &rarr;</a>
         </header>
         <div class="home-videos-grid">
-            <?php echo do_shortcode( '[my_youtube_videos count=' . $home_video_count . ' columns=' . (int) get_option( 'gc_home_videos_columns', 3 ) . ']' ); ?>
+            <?php foreach ( $videos as $video ) : ?>
+                <article class="video-card home-video-card">
+                    <div class="video-thumb-wrap">
+                        <img src="https://i.ytimg.com/vi/<?php echo esc_attr( $video['id'] ); ?>/hqdefault.jpg" alt="<?php echo esc_attr( $video['title'] ); ?>" class="video-thumb" loading="lazy" />
+                        <span class="video-play-btn">&#9654;</span>
+                        <div class="video-gradient"></div>
+                    </div>
+                    <div class="video-card-body">
+                        <span class="video-card-category">Gaming</span>
+                        <h3 class="video-card-title"><a href="<?php echo esc_url( home_url( user_trailingslashit( 'my-youtube-videos/watch/' . $video['id'] ) ) ); ?>"><?php echo esc_html( $video['title'] ); ?></a></h3>
+                        <div class="video-card-stats">
+                            <span class="video-stat" title="Views">&#128065; <?php echo esc_html( my_yt_format_count( $video['views'] ?? 0 ) ); ?></span>
+                            <span class="video-stat" title="Likes">&#128077; <?php echo esc_html( my_yt_format_count( $video['likes'] ?? 0 ) ); ?></span>
+                            <span class="video-stat" title="Comments">&#128172; <?php echo esc_html( my_yt_format_count( $video['comments'] ?? 0 ) ); ?></span>
+                        </div>
+                        <div class="video-card-date"><?php echo esc_html( $video['published'] ?? '' ); ?></div>
+                    </div>
+                </article>
+            <?php endforeach; ?>
         </div>
     </section>
     <?php

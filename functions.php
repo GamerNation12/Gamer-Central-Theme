@@ -556,65 +556,69 @@ function my_yt_watch_template( $template ) {
 
     ob_start();
     ?>
-    <div class="my-yt-watch">
-        <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="my-yt-back">&larr; Back to videos</a>
-        <div class="my-yt-card">
-            <div class="my-yt-watch-embed">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>?rel=0"
-                    title="<?php echo esc_attr( $video['title'] ); ?>"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen>
-                </iframe>
+    <div class="video-watch-page">
+        <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="video-back">&larr; Back to Videos</a>
+        <article class="video-watch-card">
+            <div class="video-player-wrap">
+                <div class="video-player">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>?rel=0&amp;modestbranding=1&amp;showinfo=0"
+                        title="<?php echo esc_attr( $video['title'] ); ?>"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        loading="lazy">
+                    </iframe>
+                    <div class="video-player-overlay"></div>
+                </div>
             </div>
-            <h1 class="my-yt-watch-title"><?php echo esc_html( $video['title'] ); ?></h1>
-            <div class="my-yt-watch-stats">
-                <span title="Views">&#128065; <?php echo esc_html( my_yt_format_count( $video['views'] ?? 0 ) ); ?></span>
-                <span title="Likes">&#128077; <?php echo esc_html( my_yt_format_count( $video['likes'] ?? 0 ) ); ?></span>
-                <span title="Comments">&#128172; <?php echo esc_html( my_yt_format_count( count( $comments ) ) ); ?></span>
+            <h1 class="video-watch-title"><?php echo esc_html( $video['title'] ); ?></h1>
+            <div class="video-watch-stats">
+                <span class="video-stat" title="Views">&#128065; <?php echo esc_html( my_yt_format_count( $video['views'] ?? 0 ) ); ?></span>
+                <span class="video-stat" title="Likes">&#128077; <?php echo esc_html( my_yt_format_count( $video['likes'] ?? 0 ) ); ?></span>
+                <span class="video-stat" title="Comments">&#128172; <?php echo esc_html( my_yt_format_count( count( $comments ) ) ); ?></span>
             </div>
-            <div class="my-yt-watch-date"><?php echo esc_html( $video['published'] ); ?></div>
-            <div class="my-yt-watch-actions">
-                <a href="<?php echo esc_url( 'https://www.youtube.com/watch?v=' . $video['id'] ); ?>" target="_blank" rel="noopener noreferrer" class="my-yt-button">Watch on YouTube</a>
-                <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="my-yt-button secondary">Back to Videos</a>
+            <div class="video-watch-date"><?php echo esc_html( $video['published'] ); ?></div>
+            <div class="video-watch-actions">
+                <a href="<?php echo esc_url( 'https://www.youtube.com/watch?v=' . $video['id'] ); ?>" target="_blank" rel="noopener noreferrer" class="video-btn video-btn-primary">Watch on YouTube</a>
+                <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="video-btn video-btn-secondary">Back to Videos</a>
             </div>
 
             <?php if ( $comment_err ): ?>
-                <div class="comment-error"><?php echo esc_html( $comment_err ); ?></div>
+                <div class="video-comment-error"><?php echo esc_html( $comment_err ); ?></div>
             <?php endif; ?>
 
-            <div class="my-yt-comments" id="my-yt-comments">
-                <h3>Comments <span style="font-weight:400;font-size:14px;color:#9ca3af;">(<?php echo esc_html( count( $comments ) ); ?>)</span></h3>
+            <div class="video-comments" id="video-comments">
+                <h3 class="video-comments-title">Comments <span class="video-comments-count">(<?php echo esc_html( count( $comments ) ); ?>)</span></h3>
                 <?php if ( empty( $comments ) ): ?>
-                    <p class="no-comments">No comments yet.</p>
+                    <p class="video-no-comments">No comments yet.</p>
                 <?php else: ?>
                     <?php foreach ( $comments as $c ): ?>
-                        <div class="my-yt-comment">
-                            <img src="<?php echo esc_url( $c['author_image'] ?: 'https://secure.gravatar.com/avatar/?d=mp' ); ?>" alt="" class="my-yt-comment-avatar" />
-                            <div class="my-yt-comment-body">
-                                <div class="my-yt-comment-header">
-                                    <span class="my-yt-comment-author"><?php echo esc_html( $c['author'] ); ?></span>
-                                    <span class="my-yt-comment-date"><?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $c['date'] ) ) ); ?></span>
+                        <div class="video-comment">
+                            <img src="<?php echo esc_url( $c['author_image'] ?: 'https://secure.gravatar.com/avatar/?d=mp' ); ?>" alt="" class="video-comment-avatar" />
+                            <div class="video-comment-body">
+                                <div class="video-comment-header">
+                                    <span class="video-comment-author"><?php echo esc_html( $c['author'] ); ?></span>
+                                    <span class="video-comment-date"><?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $c['date'] ) ) ); ?></span>
                                     <?php if ( ! empty( $c['replies'] ) ): ?>
-                                        <span class="my-yt-comment-replies"><?php echo esc_html( count( $c['replies'] ) ); ?> replies</span>
+                                        <span class="video-comment-replies"><?php echo esc_html( count( $c['replies'] ) ); ?> replies</span>
                                     <?php endif; ?>
                                 </div>
-                                <div class="my-yt-comment-text"><?php echo esc_html( $c['text'] ); ?></div>
-                                <div class="my-yt-comment-likes">&#128077; <?php echo esc_html( my_yt_format_count( $c['likes'] ?? 0 ) ); ?></div>
+                                <div class="video-comment-text"><?php echo esc_html( $c['text'] ); ?></div>
+                                <div class="video-comment-likes">&#128077; <?php echo esc_html( my_yt_format_count( $c['likes'] ?? 0 ) ); ?></div>
                             </div>
                         </div>
                         <?php if ( ! empty( $c['replies'] ) ): ?>
-                            <div class="my-yt-reply">
+                            <div class="video-comment-replies-wrap">
                                 <?php foreach ( $c['replies'] as $r ): ?>
-                                    <div class="my-yt-comment" style="padding:10px 0;border-bottom:none;background:rgba(255,255,255,0.03);border-radius:var(--gamer-radius);margin-top:8px;">
-                                        <img src="<?php echo esc_url( $r['author_image'] ?: 'https://secure.gravatar.com/avatar/?d=mp' ); ?>" alt="" class="my-yt-comment-avatar" style="width:36px;height:36px;" />
-                                        <div class="my-yt-comment-body" style="margin-left:8px;">
-                                            <div class="my-yt-comment-header" style="margin-bottom:4px;">
-                                                <span class="my-yt-comment-author" style="font-size:13px;"><?php echo esc_html( $r['author'] ); ?></span>
-                                                <span class="my-yt-comment-date" style="font-size:11px;"><?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $r['date'] ) ) ); ?></span>
+                                    <div class="video-comment video-comment-reply" style="margin-top:8px;padding:10px 0 0 58px;border-left:1px solid var(--gamer-border);background:rgba(255,255,255,0.03);border-radius:var(--gamer-radius);">
+                                        <img src="<?php echo esc_url( $r['author_image'] ?: 'https://secure.gravatar.com/avatar/?d=mp' ); ?>" alt="" class="video-comment-avatar" style="width:36px;height:36px;" />
+                                        <div class="video-comment-body" style="margin-left:8px;">
+                                            <div class="video-comment-header" style="margin-bottom:4px;">
+                                                <span class="video-comment-author" style="font-size:13px;"><?php echo esc_html( $r['author'] ); ?></span>
+                                                <span class="video-comment-date" style="font-size:11px;"><?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $r['date'] ) ) ); ?></span>
                                             </div>
-                                            <div class="my-yt-comment-text" style="font-size:13px;"><?php echo esc_html( $r['text'] ); ?></div>
-                                            <div class="my-yt-comment-likes" style="font-size:11px;">&#128077; <?php echo esc_html( my_yt_format_count( $r['likes'] ?? 0 ) ); ?></div>
+                                            <div class="video-comment-text" style="font-size:13px;"><?php echo esc_html( $r['text'] ); ?></div>
+                                            <div class="video-comment-likes" style="font-size:11px;">&#128077; <?php echo esc_html( my_yt_format_count( $r['likes'] ?? 0 ) ); ?></div>
                                         </div>
                                     </div>
                                 <?php endforeach; ?>
@@ -623,7 +627,7 @@ function my_yt_watch_template( $template ) {
                     <?php endforeach; ?>
                 <?php endif; ?>
             </div>
-        </div>
+        </article>
     </div>
     <?php
     echo ob_get_clean();
