@@ -357,7 +357,7 @@ if ( ! function_exists( 'my_yt_fetch_all_videos_api' ) ) :
     }
 endif;
 
-if ( ! function_exists: 'my_yt_channel_videos_shortcode' ) :
+if ( ! function_exists( 'my_yt_channel_videos_shortcode' ) ):
     /**
      * Shortcode output: [my_youtube_videos]
      */
