@@ -757,8 +757,6 @@ body .wpforms-form .wpforms-field-name .wpforms-field-block input {
     padding: 16px;
     margin-bottom: 28px;
 }
-    margin-bottom: 0;
-}
 
 #secondary .widget img,
 #secondary .widget iframe,
@@ -2050,16 +2048,26 @@ body.light .video-back:hover {
     border-color: var(--gamer-border);
 }
 
-.main-navigation a.nav-login-link .nav-login-icon svg {
-    width: 18px;
-    height: 18px;
-}
-
 .main-navigation a.nav-login-link:hover {
     background: var(--gamer-primary);
     border-color: var(--gamer-primary);
     color: #fff;
     transform: translateY(-2px);
+}
+
+.main-navigation a.nav-login-link .nav-login-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-navigation a.nav-login-link .nav-login-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px;
+    max-height: 18px;
 }
 
 .main-navigation a.nav-account-link {
@@ -2068,15 +2076,25 @@ body.light .video-back:hover {
     border-color: var(--gamer-primary);
 }
 
-.main-navigation a.nav-account-link .nav-account-icon svg {
-    width: 18px;
-    height: 18px;
-}
-
 .main-navigation a.nav-account-link:hover {
     background: var(--gamer-accent);
     border-color: var(--gamer-accent);
     transform: translateY(-2px);
+}
+
+.main-navigation a.nav-account-link .nav-account-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-navigation a.nav-account-link .nav-account-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px;
+    max-height: 18px;
 }
 
 body.light .main-navigation a.nav-login-link {
