@@ -158,12 +158,78 @@ function gamer_central_schema() {
         "@type": "WebSite",
         "name": "<?php echo esc_js( get_bloginfo( 'name' ) ); ?>",
         "url": "<?php echo esc_url( home_url( '/' ) ); ?>",
-        "description": "<?php echo esc_js( get_bloginfo( 'description' ) ); ?>"
+        "description": "<?php echo esc_js( get_bloginfo( 'description' ) ); ?>",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "<?php echo esc_url( home_url( '/?s={search_term_string}' ) ); ?>",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "<?php echo esc_js( get_bloginfo( 'name' ) ); ?>",
+        "url": "<?php echo esc_url( home_url( '/' ) ); ?>",
+        "logo": "<?php echo esc_url( get_theme_file_uri( '/assets/logo.png' ) ); ?>",
+        "sameAs": []
     }
     </script>
     <?php
 }
 add_action( 'wp_head', 'gamer_central_schema' );
+
+function gamer_central_breadcrumbs() {
+    $delimiter   = '&rsaquo;';
+    $home        = 'Home';
+    $before      = '<span class="breadcrumb-current">';
+    $after       = '</span>';
+
+    if ( ! is_home() && ! is_front_page() || is_paged() ) {
+        echo '<nav class="breadcrumb-trail"><ul class="breadcrumbs">';
+
+        global $post;
+        $homeLink = home_url( '/' );
+        echo '<li><a href="' . esc_url( $homeLink ) . '">' . esc_html( $home ) . '</a></li> ' . $delimiter . ' ';
+
+        if ( is_archive() ) {
+            echo '<li>' . $before . post_type_archive_title( '', false ) . $after . '</li>';
+        } elseif ( is_singular() && ! is_attachment() ) {
+            if ( get_post_type() != 'post' ) {
+                $post_type = get_post_type_object( get_post_type() );
+                $slug      = $post_type->rewrite;
+                printf( '<li><a href="%1$s">%2$s</a></li> ' . $delimiter . ' ', $homeLink . '/' . $slug['slug'] . '/', $post_type->labels->singular_name );
+            }
+            if ( get_post_type() == 'post' ) {
+                printf( '<li><a href="%1$s">%2$s</a></li> ' . $delimiter . ' ', get_post_type_archive_link( 'post' ), 'Blog' );
+            }
+            printf( '<li> ' . $before . '%3$s' . $after . ' </li>', get_permalink(), get_the_title(), get_the_title() );
+        } elseif ( is_attachment() ) {
+            $parent = get_post( $post->post_parent );
+            echo '<li><a href="' . get_permalink( $parent ) . '">' . get_the_title( $parent ) . '</a></li> ' . $delimiter . ' ';
+            printf( '<li> ' . $before . '%s' . $after . ' </li>', get_the_title() );
+        } elseif ( is_page() && !$post->post_parent ) {
+            printf( '<li> ' . $before . '%s' . $after . ' </li>', get_the_title() );
+        } elseif ( is_page() && $post->post_parent ) {
+            $parent_id  = $post->post_parent;
+            $breadcrumbs = array();
+            while ( $parent_id ) {
+                $page      = get_page( $parent_id );
+                $breadcrumbs[] = get_the_permalink( $page ) . '||' . get_the_title( $page );
+                $parent_id = $page->post_parent;
+            }
+            $breadcrumbs = array_reverse( $breadcrumbs );
+            foreach ( $breadcrumbs as $crumb ) {
+                list( $url, $title ) = explode( '||', $crumb );
+                printf( '<li><a href="%s">%s</a></li> ' . $delimiter . ' ', esc_url( $url ), esc_html( $title ) );
+            }
+            printf( '<li> ' . $before . '%s' . $after . ' </li>', get_the_title() );
+        }
+
+        echo '</ul></nav>';
+    }
+}
 
 function gamer_central_cache_control() {
     header( 'Cache-Control: no-cache, must-revalidate' );

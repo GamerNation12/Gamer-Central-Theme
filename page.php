@@ -6,6 +6,8 @@
 get_header();
 ?>
 
+<?php if ( function_exists( 'gamer_central_breadcrumbs' ) ) : gamer_central_breadcrumbs(); endif; ?>
+
 <div id="primary" class="content-area">
     <main id="main" class="site-main">
         <?php
