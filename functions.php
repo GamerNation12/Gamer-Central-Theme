@@ -579,16 +579,14 @@ function my_yt_watch_template( $template ) {
         <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="video-back">&larr; Back to Videos</a>
         <article class="video-watch-card">
             <div class="video-player-wrap">
-                <div class="video-player">
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>?rel=0&amp;modestbranding=1&amp;showinfo=0"
-                        title="<?php echo esc_attr( $video['title'] ); ?>"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen
-                        loading="lazy">
-                    </iframe>
-                    <div class="video-player-overlay"></div>
-                </div>
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>?rel=0&amp;modestbranding=1&amp;showinfo=0"
+                    title="<?php echo esc_attr( $video['title'] ); ?>"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                    loading="lazy"
+                    style="width:100%;height:100%;border:0;border-radius:0;display:block;">
+                </iframe>
             </div>
             <h1 class="video-watch-title"><?php echo esc_html( $video['title'] ); ?></h1>
             <div class="video-watch-stats">
