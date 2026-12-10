@@ -467,6 +467,7 @@ add_action( 'init', 'my_yt_add_rewrite_rules' );
 function my_yt_add_rewrite_rules() {
     add_rewrite_rule( '^watch/([^/]+)/?$', 'index.php?my_yt_watch=$matches[1]', 'top' );
     add_rewrite_rule( '^account/?$', 'index.php?pagename=account', 'top' );
+    add_rewrite_rule( '^login/?$', 'index.php?pagename=login', 'top' );
     add_rewrite_tag( '%my_yt_watch%', '([^&]+)' );
 }
 
@@ -497,6 +498,19 @@ function gamer_central_account_template( $template ) {
         $account = locate_template( 'account.php' );
         if ( $account ) {
             return $account;
+        }
+    }
+    return $template;
+}
+add_filter( 'template_include', 'gamer_central_login_template' );
+function gamer_central_login_template( $template ) {
+    $is_login_page = is_page_template( 'login.php' )
+        || ( is_page( 'login' ) && ! get_query_var( 'my_yt_watch' ) )
+        || ( get_query_var( 'pagename' ) === 'login' && ! get_query_var( 'my_yt_watch' ) );
+    if ( $is_login_page ) {
+        $login = locate_template( 'login.php' );
+        if ( $login ) {
+            return $login;
         }
     }
     return $template;
