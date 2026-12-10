@@ -1929,33 +1929,6 @@ body.light .filter-chip.active {
     text-align: center;
 }
 
-body.light .video-card {
-    background: #ffffff;
-    border-color: #e2e8f0;
-    color: #0f172a;
-}
-
-body.light .video-card:hover {
-    border-color: #3b82f6;
-}
-
-body.light .video-archive-title {
-    color: #0f172a;
-}
-
-body.light .video-archive-desc {
-    color: #64748b;
-}
-
-body.light .video-card-title {
-    color: #0f172a;
-}
-
-body.light .video-card-stats,
-body.light .video-card-date {
-    color: #64748b;
-}
-
 body.light .video-watch-card {
     background: #ffffff;
     border-color: #e2e8f0;
@@ -1995,10 +1968,6 @@ body.light .video-back:hover {
 }
 
 @media (max-width: 640px) {
-    .archive-grid {
-        grid-template-columns: 1fr;
-    }
-
     .video-watch-page {
         padding: 0 16px;
     }

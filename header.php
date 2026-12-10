@@ -52,7 +52,7 @@
                     <span class="nav-account-text"><?php echo esc_html( wp_get_current_user()->display_name ); ?></span>
                 </a>
             <?php else : ?>
-                <a href="<?php echo esc_url( wp_login_url( home_url( '/account/' ) ) ); ?>" class="nav-login-link" title="Login">
+                <a href="<?php echo esc_url( home_url( '/login' ) ); ?>" class="nav-login-link" title="Login">
                     <span class="nav-login-icon">
                         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
