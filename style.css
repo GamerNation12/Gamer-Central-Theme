@@ -2119,18 +2119,29 @@ body.light .main-navigation a.nav-account-link:hover {
 .stat-icon {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     margin-right: 6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .stat-icon svg {
-    width: 16px;
-    height: 16px;
+    width: 12px;
+    height: 12px;
     flex-shrink: 0;
 }
 
 .stat-views svg { color: #f472b6; }
 .stat-likes svg { color: #22d3ee; }
 .stat-comments svg { color: #a78bfa; }
+
+body.light .stat-icon {
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
 
 body.light .stat-views svg { color: #db2777; }
 body.light .stat-likes svg { color: #0891b2; }
