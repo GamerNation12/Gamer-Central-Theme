@@ -1267,32 +1267,6 @@ body .wpforms-form .wpforms-field-name .wpforms-field-block input {
     overflow: hidden;
 }
 
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 14px;
-    text-decoration: none;
-    transition: all var(--transition-speed) ease;
-    border: 1px solid transparent;
-    align-self: flex-start;
-}
-
-.btn-primary {
-    background: var(--gamer-primary);
-    color: #fff;
-    border-color: var(--gamer-primary);
-}
-
-.btn-primary:hover {
-    background: var(--gamer-accent);
-    border-color: var(--gamer-accent);
-}
-
 .video-pagination {
     margin-top: 32px;
     display: flex;
@@ -1720,7 +1694,7 @@ body.light .filter-chip.active {
     overflow: hidden;
     background: #000;
     border: 1px solid var(--gamer-border);
-    height: 420px;
+    aspect-ratio: 16 / 9;
     width: 100%;
 }
 

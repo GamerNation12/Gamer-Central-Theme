@@ -28,7 +28,7 @@ if ( $home_video_count > 0 ) :
                         <span class="video-card-category">Gaming</span>
                         <h3 class="video-card-title"><a href="<?php echo esc_url( home_url( user_trailingslashit( 'my-youtube-videos/watch/' . $video['id'] ) ) ); ?>"><?php echo esc_html( $video['title'] ); ?></a></h3>
                         <div class="video-card-stats">
-                            <span class="video-stat" title="Views">&#128065; <?php echo esc_html( my_yt_format_count( $video['views'] ?? 0 ) ); ?></span>
+                            <span class="video-stat" title="Views"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="1" stroke="currentColor" stroke-width="2.5"/><path d="M2 12c0 4 4 8 8 8s8-4 8-8-4-8-8-8-8 4-8 8Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> <?php echo esc_html( my_yt_format_count( $video['views'] ?? 0 ) ); ?></span>
                             <span class="video-stat" title="Likes">&#128077; <?php echo esc_html( my_yt_format_count( $video['likes'] ?? 0 ) ); ?></span>
                             <span class="video-stat" title="Comments">&#128172; <?php echo esc_html( my_yt_format_count( $video['comments'] ?? 0 ) ); ?></span>
                         </div>
