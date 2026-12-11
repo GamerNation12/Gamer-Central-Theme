@@ -2009,14 +2009,15 @@ body.light .video-back:hover {
 
 .main-navigation a.nav-account-link {
     color: #f3f4f6;
-    background: var(--gamer-primary);
-    border-color: var(--gamer-primary);
+    background: var(--gamer-bg);
+    border-color: var(--gamer-border);
 }
 
 .main-navigation a.nav-account-link:hover {
-    background: var(--gamer-accent);
-    border-color: var(--gamer-accent);
+    background: var(--gamer-primary);
+    border-color: var(--gamer-primary);
     transform: translateY(-2px);
+    color: #fff;
 }
 
 .main-navigation a.nav-account-link .nav-account-icon {
@@ -2048,14 +2049,15 @@ body.light .main-navigation a.nav-login-link:hover {
 
 body.light .main-navigation a.nav-account-link {
     color: #0f172a;
-    background: #3b82f6;
-    border-color: #3b82f6;
+    background: #f8fafc;
+    border-color: #e2e8f0;
 }
 
 body.light .main-navigation a.nav-account-link:hover {
-    background: #60a5fa;
-    border-color: #60a5fa;
+    background: #3b82f6;
+    border-color: #3b82f6;
     color: #fff;
+    transform: translateY(-2px);
 }
 
 /* ===== Stat Icons ===== */
