@@ -1706,6 +1706,47 @@ body.light .filter-chip.active {
     display: block;
 }
 
+.video-custom-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: opacity var(--transition-speed) ease;
+}
+
+.video-custom-overlay:hover {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.video-custom-play {
+    width: 56px;
+    height: 56px;
+    background: var(--gamer-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
+    transition: transform var(--transition-speed) ease, background var(--transition-speed) ease;
+}
+
+.video-custom-overlay:hover .video-custom-play {
+    transform: scale(1.1);
+    background: var(--gamer-accent);
+}
+
+.video-custom-play svg {
+    margin-left: 2px;
+}
+
+.video-custom-overlay:hover .video-custom-play svg {
+    fill: #ffffff;
+}
+
 .video-watch-title {
     font-size: 30px;
     font-weight: 800;
