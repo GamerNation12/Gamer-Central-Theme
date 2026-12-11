@@ -2217,23 +2217,3 @@ body.light .account-btn-secondary:hover {
     border-color: #3b82f6;
     color: #fff;
 }
-
-/* ===== Watch Page Debug Overlay (remove when fixed) ===== */
-.video-watch-page * {
-    outline: 1px solid rgba(255, 0, 255, 0.3) !important;
-}
-.video-watch-card {
-    border: 2px solid var(--gamer-primary) !important;
-}
-.video-player-wrap {
-    border: 2px solid #f472b6 !important;
-}
-.video-watch-stats {
-    border: 2px solid #22d3ee !important;
-}
-.video-comments {
-    border: 2px solid #a78bfa !important;
-}
-.video-watch-actions {
-    border: 2px solid #60a5fa !important;
-}

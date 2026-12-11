@@ -583,8 +583,20 @@ function my_yt_watch_template( $template ) {
         $comment_err = 'YouTube API key not configured. Comments unavailable.';
     }
 
+    wp_enqueue_style( 'gamer-central-style', get_stylesheet_uri(), array(), _S_VERSION );
+
     ob_start();
     ?>
+    <!doctype html>
+    <html <?php language_attributes(); ?>>
+    <head>
+        <meta charset="<?php bloginfo( 'charset' ); ?>">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <?php wp_head(); ?>
+        <title><?php echo esc_html( $video['title'] ); ?> — Gamer Central</title>
+    </head>
+    <body <?php body_class(); ?>>
+    <?php wp_body_open(); ?>
     <div class="video-watch-page">
         <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="video-back">&larr; Back to Videos</a>
         <article class="video-watch-card">
@@ -656,6 +668,9 @@ function my_yt_watch_template( $template ) {
             </div>
         </article>
     </div>
+    <?php wp_footer(); ?>
+    </body>
+    </html>
     <?php
     echo ob_get_clean();
     exit;
