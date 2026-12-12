@@ -714,14 +714,9 @@ function my_yt_watch_template( $template ) {
                         style="width:100%;height:100%;border:0;border-radius:0;display:block;background:#000;">
                     </video>
                 <?php else : ?>
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>?rel=0&amp;modestbranding=1&amp;showinfo=0&amp;autoplay=1&amp;muted=1"
-                        title="<?php echo esc_attr( $video['title'] ); ?>"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen
-                        loading="lazy"
-                        style="width:100%;height:100%;border:0;border-radius:0;display:block;">
-                    </iframe>
+                    <div class="video-download-error" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;color:#ef4444;font-size:16px;">
+                        Temp download unavailable. yt-dlp not installed on this server.
+                    </div>
                 <?php endif; ?>
             </div>
             <h1 class="video-watch-title"><?php echo esc_html( $video['title'] ); ?></h1>
