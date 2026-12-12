@@ -74,7 +74,7 @@ if ( ! function_exists( 'gc_register_discussion_post_type' ) ) :
             'hierarchical'   => false,
             'supports'       => array( 'title', 'editor', 'author', 'comments', 'revisions' ),
             'has_archive'    => true,
-            'rewrite'        => array( 'slug' => 'community' ),
+            'rewrite'        => array( 'slug' => 'discussions' ),
             'query_var'      => true,
         ) );
     }
@@ -93,7 +93,7 @@ endif;
  * Auto-flush permalinks on theme activation/update so /community/ works immediately.
  */
 add_action( 'init', function() {
-    $theme_version = '3.9';
+    $theme_version = '3.10';
     $flushed_version = get_option( 'gc_permalinks_flushed_version', '' );
     if ( $flushed_version !== $theme_version ) {
         flush_rewrite_rules();
