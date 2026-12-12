@@ -4,7 +4,7 @@
  */
 
 get_header();
-?><!-- community archive template loaded -->
+?>
 
 <?php if ( function_exists( 'gamer_central_breadcrumbs' ) ) : gamer_central_breadcrumbs(); endif; ?>
 
