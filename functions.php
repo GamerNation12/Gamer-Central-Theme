@@ -810,6 +810,7 @@ add_action( 'admin_init', function() {
     register_setting( 'my_yt_settings_group', 'gc_videos_page', 'absint' );
     register_setting( 'my_yt_settings_group', 'gc_home_videos_count', 'absint' );
     register_setting( 'my_yt_settings_group', 'gc_home_videos_columns', 'absint' );
+    register_setting( 'my_yt_settings_group', 'gc_home_videos_page', 'absint' );
     register_setting( 'my_yt_settings_group', 'gc_yt_dlp_path', 'sanitize_text_field' );
 } );
 
@@ -898,6 +899,23 @@ function my_yt_render_settings_page() {
                             <option value="3" <?php selected( (int) get_option( 'gc_home_videos_columns', 3 ), 3 ); ?>>3 columns</option>
                             <option value="4" <?php selected( (int) get_option( 'gc_home_videos_columns', 3 ), 4 ); ?>>4 columns</option>
                         </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="gc_home_videos_page">Show Videos On Page</label></th>
+                    <td>
+                        <select name="gc_home_videos_page" id="gc_home_videos_page" class="regular-text">
+                            <option value="0" <?php selected( (int) get_option( 'gc_home_videos_page', 0 ), 0 ); ?>>Front page / Home</option>
+                            <?php
+                            $pages = get_pages( array( 'sort_column' => 'post_title', 'sort_order' => 'ASC' ) );
+                            foreach ( $pages as $page ) :
+                                ?>
+                                <option value="<?php echo esc_attr( $page->ID ); ?>" <?php selected( (int) get_option( 'gc_home_videos_page', 0 ), $page->ID ); ?>>
+                                    <?php echo esc_html( $page->post_title ); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p class="description">Choose which page displays the videos section. Select Front page to show on home.</p>
                     </td>
                 </tr>
                 <tr>

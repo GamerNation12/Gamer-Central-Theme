@@ -6,7 +6,9 @@ get_header();
 
 <?php
 $home_video_count = (int) get_option( 'gc_home_videos_count', 0 );
-if ( $home_video_count > 0 ) :
+$home_video_page  = (int) get_option( 'gc_home_videos_page', 0 );
+$is_video_page    = ( $home_video_page === 0 && ( is_front_page() && is_home() ) ) || ( $home_video_page > 0 && is_page( $home_video_page ) );
+if ( $home_video_count > 0 && $is_video_page ) :
     $option_key = 'my_yt_saved_videos_' . md5( 'UCdg6l1t3cU2-DAjmxTitw8A' );
     $videos     = array_slice( get_option( $option_key, array() ), 0, $home_video_count );
     $columns    = max( 1, min( 4, (int) get_option( 'gc_home_videos_columns', 3 ) ) );
