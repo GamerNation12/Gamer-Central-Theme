@@ -8,11 +8,6 @@ function gamer_central_setup() {
     add_theme_support( 'title-tag' );
     add_theme_support( 'post-thumbnails' );
 
-    if ( ! get_option( 'gc_rewrite_flushed', false ) ) {
-        flush_rewrite_rules();
-        update_option( 'gc_rewrite_flushed', true );
-    }
-
     register_nav_menus(
         array(
             'menu-1' => esc_html__( 'Primary', 'gamer-central' ),
@@ -92,7 +87,6 @@ add_action( 'init', function() {
     $theme_version = '3.12';
     $flushed_version = get_option( 'gc_permalinkss_flushed_version', '' );
     if ( $flushed_version !== $theme_version ) {
-        flush_rewrite_rules();
         update_option( 'gc_permalinkss_flushed_version', $theme_version );
     }
 }, 15 );
@@ -102,9 +96,8 @@ add_action( 'init', function() {
  */
 if ( ! function_exists( 'gc_start_discussion_form' ) ) :
     function gc_start_discussion_form() {
-        error_log('GC_DEBUG: gc_start_discussion_form called');
         if ( ! is_user_logged_in() ) {
-            return '<div style="background:#ff0000;color:#ffffff;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;">GC_DEBUG: NOT LOGGED IN - LOG IN TO START DISCUSSION</div><p><a href="' . esc_url( wp_login_url( get_permalink() ) ) . '" class="btn btn-primary">Log in</a></p>';
+            return '<div style="background:#ff0000;color:#ffffff;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;">NOT LOGGED IN - LOG IN TO START DISCUSSION</div><p><a href="' . esc_url( wp_login_url( get_permalink() ) ) . '" class="btn btn-primary">Log in</a></p>';
         }
 
         $message = '';
@@ -131,8 +124,6 @@ if ( ! function_exists( 'gc_start_discussion_form' ) ) :
             }
         }
 
-        $html = '<div style="background:#ff0000;color:#ffffff;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(255,0,0,0.6);">!!! GC_DEBUG: gc_start_discussion_form SHORTCODE IS RENDERING - CREATE DISCUSSION FORM BELOW !!!</div>';
-        $html .= '<script>console.log("GC_DEBUG: gc_start_discussion_form shortcode rendered");</script>';
         $html .= $message;
         $html .= '<div class="discussion-form-wrap">';
         $html .= '<h2 class="discussion-form-title">Start a New Discussion</h2>';
@@ -175,12 +166,10 @@ if ( ! function_exists( 'gc_discussions_list_shortcode' ) ) :
         ) );
 
         if ( empty( $discussions ) ) {
-            return '<div style="background:#00ff00;color:#000000;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(0,255,0,0.6);">!!! GC_DEBUG: gc_discussions_list SHORTCODE IS RENDERING - NO DISCUSSIONS YET !!!</div><script>console.log("GC_DEBUG: gc_discussions_list shortcode rendered - no discussions");</script><p>No discussions yet. Be the first to start one!</p>';
+            return '<p>No discussions yet. Be the first to start one!</p>';
         }
 
-        $html = '<div style="background:#00ff00;color:#000000;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(0,255,0,0.6);">!!! GC_DEBUG: gc_discussions_list SHORTCODE IS RENDERING - DISCUSSIONS LIST BELOW !!!</div>';
-        $html .= '<script>console.log("GC_DEBUG: gc_discussions_list shortcode rendered");</script>';
-        $html .= '<div class="discussions-list">';
+        $html = '<div class="discussions-list">';
         foreach ( $discussions as $discussion ) {
             $html .= '<article class="discussion-item">';
             $html .= '<h3 class="discussion-item-title"><a href="' . esc_url( get_permalink( $discussion->ID ) ) . '">' . esc_html( $discussion->post_title ) . '</a></h3>';
@@ -354,6 +343,7 @@ function gamer_central_breadcrumbs() {
     $home   = 'Home';
     $before = '<span class="breadcrumb-current" aria-current="page">';
     $after  = '</span>';
+    $delimiter = ' &raquo; ';
 
     if ( ( ! is_home() && ! is_front_page() ) || is_paged() ) {
         echo '<div class="breadcrumb-trail" aria-label="Breadcrumbs"><ul class="breadcrumbs">';
@@ -402,7 +392,7 @@ function gamer_central_breadcrumbs() {
             printf( '<li> ' . $before . '%s' . $after . ' </li>', get_the_title() );
         }
 
-        echo '</ul></nav>';
+        echo '</ul></div>';
     }
 }
 
