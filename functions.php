@@ -109,7 +109,7 @@ if ( ! function_exists( 'gc_start_discussion_form' ) ) :
     function gc_start_discussion_form() {
         error_log('GC_DEBUG: gc_start_discussion_form called');
         if ( ! is_user_logged_in() ) {
-            return '<p><a href="' . esc_url( wp_login_url( get_permalink() ) ) . '" class="btn btn-primary">Log in to start a discussion</a></p>';
+            return '<div style="background:#ff0000;color:#ffffff;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;">GC_DEBUG: NOT LOGGED IN - LOG IN TO START DISCUSSION</div><p><a href="' . esc_url( wp_login_url( get_permalink() ) ) . '" class="btn btn-primary">Log in</a></p>';
         }
 
         $message = '';
@@ -136,29 +136,27 @@ if ( ! function_exists( 'gc_start_discussion_form' ) ) :
             }
         }
 
-        ob_start();
-        ?>
-        <div style="background:#ff0000;color:#ffffff;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(255,0,0,0.6);">!!! GC_DEBUG: gc_start_discussion_form SHORTCODE IS RENDERING - CREATE DISCUSSION FORM BELOW !!!</div>
-        <script>console.log('GC_DEBUG: gc_start_discussion_form shortcode rendered');</script>
-        <?php echo $message; ?>
-        <div class="discussion-form-wrap">
-            <h2 class="discussion-form-title">Start a New Discussion</h2>
-            <form method="post" action="">
-                <?php wp_nonce_field( 'gc_start_discussion_nonce' ); ?>
-                <div class="discussion-form-field">
-                    <label for="gc_discussion_title">Title</label>
-                    <input type="text" name="gc_discussion_title" id="gc_discussion_title" required placeholder="What's on your mind?" />
-                </div>
-                <div class="discussion-form-field">
-                    <label for="gc_discussion_content">Content</label>
-                    <textarea name="gc_discussion_content" id="gc_discussion_content" required rows="6" placeholder="Share your thoughts with the community..."></textarea>
-                </div>
-                <input type="hidden" name="gc_start_discussion" value="1" />
-                <button type="submit" class="btn btn-primary">Start Discussion</button>
-            </form>
-        </div>
-        <?php
-        return ob_get_clean();
+        $html = '<div style="background:#ff0000;color:#ffffff;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(255,0,0,0.6);">!!! GC_DEBUG: gc_start_discussion_form SHORTCODE IS RENDERING - CREATE DISCUSSION FORM BELOW !!!</div>';
+        $html .= '<script>console.log("GC_DEBUG: gc_start_discussion_form shortcode rendered");</script>';
+        $html .= $message;
+        $html .= '<div class="discussion-form-wrap">';
+        $html .= '<h2 class="discussion-form-title">Start a New Discussion</h2>';
+        $html .= '<form method="post" action="">';
+        $html .= wp_nonce_field( 'gc_start_discussion_nonce', true );
+        $html .= '<div class="discussion-form-field">';
+        $html .= '<label for="gc_discussion_title">Title</label>';
+        $html .= '<input type="text" name="gc_discussion_title" id="gc_discussion_title" required placeholder="What is on your mind?" />';
+        $html .= '</div>';
+        $html .= '<div class="discussion-form-field">';
+        $html .= '<label for="gc_discussion_content">Content</label>';
+        $html .= '<textarea name="gc_discussion_content" id="gc_discussion_content" required rows="6" placeholder="Share your thoughts with the community..."></textarea>';
+        $html .= '</div>';
+        $html .= '<input type="hidden" name="gc_start_discussion" value="1" />';
+        $html .= '<button type="submit" class="btn btn-primary">Start Discussion</button>';
+        $html .= '</form>';
+        $html .= '</div>';
+
+        return $html;
     }
     add_shortcode( 'gc_start_discussion', 'gc_start_discussion_form' );
 endif;
@@ -182,28 +180,26 @@ if ( ! function_exists( 'gc_discussions_list_shortcode' ) ) :
         ) );
 
         if ( empty( $discussions ) ) {
-            return '<div style="background:#00ff00;color:#000000;padding:16px;margin-bottom:16px;border-radius:4px;font-size:16px;font-weight:bold;text-align:center;">GC_DEBUG: gc_discussions_list SHORTCODE IS RENDERING - NO DISCUSSIONS YET</div><script>console.log(\'GC_DEBUG: gc_discussions_list shortcode rendered - no discussions\');</script><p>No discussions yet. Be the first to start one!</p>';
+            return '<div style="background:#00ff00;color:#000000;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius=8px;font-size:24px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(0,255,0,0.6);">!!! GC_DEBUG: gc_discussions_list SHORTCODE IS RENDERING - NO DISCUSSIONS YET !!!</div><script>console.log("GC_DEBUG: gc_discussions_list shortcode rendered - no discussions");</script><p>No discussions yet. Be the first to start one!</p>';
         }
 
-        ob_start();
-        ?>
-        <div style="background:#00ff00;color:#000000;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(0,255,0,0.6);">!!! GC_DEBUG: gc_discussions_list SHORTCODE IS RENDERING - DISCUSSIONS LIST BELOW !!!</div>
-        <script>console.log('GC_DEBUG: gc_discussions_list shortcode rendered');</script>
-        <div class="discussions-list">
-            <?php foreach ( $discussions as $discussion ) : ?>
-                <article class="discussion-item">
-                    <h3 class="discussion-item-title"><a href="<?php echo esc_url( get_permalink( $discussion->ID ) ); ?>"><?php echo esc_html( $discussion->post_title ); ?></a></h3>
-                    <div class="discussion-item-meta">
-                        <span class="discussion-item-author"><?php echo esc_html( get_the_author_meta( 'display_name', $discussion->post_author ) ); ?></span>
-                        <span class="discussion-item-date"><?php echo esc_html( get_the_date( '', $discussion->ID ) ); ?></span>
-                        <span class="discussion-item-comments"><?php echo esc_html( get_comments_number( $discussion->ID ) ); ?> comments</span>
-                    </div>
-                    <div class="discussion-item-excerpt"><?php echo esc_html( wp_trim_words( $discussion->post_content, 25 ) ); ?></div>
-                </article>
-            <?php endforeach; ?>
-        </div>
-        <?php
-        return ob_get_clean();
+        $html = '<div style="background:#00ff00;color:#000000;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(0,255,0,0.6);">!!! GC_DEBUG: gc_discussions_list SHORTCODE IS RENDERING - DISCUSSIONS LIST BELOW !!!</div>';
+        $html .= '<script>console.log("GC_DEBUG: gc_discussions_list shortcode rendered");</script>';
+        $html .= '<div class="discussions-list">';
+        foreach ( $discussions as $discussion ) {
+            $html .= '<article class="discussion-item">';
+            $html .= '<h3 class="discussion-item-title"><a href="' . esc_url( get_permalink( $discussion->ID ) ) . '">' . esc_html( $discussion->post_title ) . '</a></h3>';
+            $html .= '<div class="discussion-item-meta">';
+            $html .= '<span class="discussion-item-author">' . esc_html( get_the_author_meta( 'display_name', $discussion->post_author ) ) . '</span>';
+            $html .= '<span class="discussion-item-date">' . esc_html( get_the_date( '', $discussion->ID ) ) . '</span>';
+            $html .= '<span class="discussion-item-comments">' . esc_html( get_comments_number( $discussion->ID ) ) . ' comments</span>';
+            $html .= '</div>';
+            $html .= '<div class="discussion-item-excerpt">' . esc_html( wp_trim_words( $discussion->post_content, 25 ) ) . '</div>';
+            $html .= '</article>';
+        }
+        $html .= '</div>';
+
+        return $html;
     }
     add_shortcode( 'gc_discussions_list', 'gc_discussions_list_shortcode' );
 endif;
