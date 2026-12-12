@@ -42,5 +42,18 @@
                 )
             );
             ?>
+            <?php if ( is_user_logged_in() ) : ?>
+                <a href="<?php echo esc_url( home_url( '/account/' ) ); ?>" class="nav-account-link" title="Account">
+                    <span class="nav-account-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="nav-account-text"><?php echo esc_html( wp_get_current_user()->display_name ); ?></span>
+                </a>
+            <?php else : ?>
+                <a href="<?php echo esc_url( home_url( '/login' ) ); ?>" class="nav-login-link" title="Login">Login</a>
+            <?php endif; ?>
         </nav>
     </header>

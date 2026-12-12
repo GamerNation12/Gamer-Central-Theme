@@ -871,7 +871,7 @@ body .wpforms-form .wpforms-field-name .wpforms-field-block input {
     border-radius: var(--gamer-radius);
     font-weight: 600;
     font-size: 14px;
-    margin-left: 16px;
+    margin-left: 0;
     transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
     min-height: 40px;
 }

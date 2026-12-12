@@ -41,24 +41,6 @@ function gamer_central_setup() {
     ) );
 }
 
-/**
- * Inject login/account menu items into the primary nav so they can be ordered via Appearance > Menus
- */
-add_filter( 'wp_nav_menu_items', function( $items, $args ) {
-    if ( $args->theme_location !== 'menu-1' ) {
-        return $items;
-    }
-
-    if ( is_user_logged_in() ) {
-        $user      = wp_get_current_user();
-        $avatar    = get_avatar( $user->ID, 24 );
-        $items    .= '<li class="menu-item menu-item-account"><a href="' . esc_url( home_url( '/account/' ) ) . '" class="nav-account-link" title="Account">' . $avatar . '<span class="nav-account-text">' . esc_html( $user->display_name ) . '</span></a></li>';
-    } else {
-        $items    .= '<li class="menu-item menu-item-login"><a href="' . esc_url( home_url( '/login' ) ) . '" class="nav-login-link" title="Login">Login</a></li>';
-    }
-
-    return $items;
-}, 10, 2 );
 add_action( 'after_setup_theme', 'gamer_central_setup' );
 
 /* ===== Community Discussion System ===== */
