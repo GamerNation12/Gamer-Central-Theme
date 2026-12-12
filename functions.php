@@ -1,4 +1,5 @@
 <?php
+error_log('GC_DEBUG: functions.php loaded');
 if ( ! defined( '_S_VERSION' ) ) {
     define( '_S_VERSION', '3.7' );
 }
@@ -105,6 +106,7 @@ add_action( 'init', function() {
  */
 if ( ! function_exists( 'gc_start_discussion_form' ) ) :
     function gc_start_discussion_form() {
+        error_log('GC_DEBUG: gc_start_discussion_form called');
         if ( ! is_user_logged_in() ) {
             return '<p><a href="' . esc_url( wp_login_url( get_permalink() ) ) . '" class="btn btn-primary">Log in to start a discussion</a></p>';
         }
@@ -135,6 +137,7 @@ if ( ! function_exists( 'gc_start_discussion_form' ) ) :
 
         ob_start();
         ?>
+        <div style="background:#f472b6;color:#fff;padding:8px;margin-bottom:8px;border-radius:4px;font-size:12px;font-family:monospace;">GC_DEBUG: gc_start_discussion_form rendering</div>
         <?php echo $message; ?>
         <div class="discussion-form-wrap">
             <h2 class="discussion-form-title">Start a New Discussion</h2>
@@ -163,6 +166,7 @@ endif;
  */
 if ( ! function_exists( 'gc_discussions_list_shortcode' ) ) :
     function gc_discussions_list_shortcode( $atts ) {
+        error_log('GC_DEBUG: gc_discussions_list_shortcode called');
         $atts = shortcode_atts( array(
             'posts_per_page' => 10,
         ), $atts, 'gc_discussions_list' );
