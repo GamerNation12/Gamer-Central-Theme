@@ -33,6 +33,12 @@ function gamer_central_setup() {
     );
 
     add_theme_support( 'customize-selective-refresh-widgets' );
+    add_theme_support( 'custom-logo', array(
+        'height'      => 250,
+        'width'      => 250,
+        'flex-width'  => true,
+        'flex-height' => true,
+    ) );
 }
 
 /**
@@ -53,13 +59,6 @@ add_filter( 'wp_nav_menu_items', function( $items, $args ) {
 
     return $items;
 }, 10, 2 );
-    add_theme_support( 'custom-logo', array(
-        'height'      => 250,
-        'width'       => 250,
-        'flex-width'  => true,
-        'flex-height' => true,
-    ) );
-}
 add_action( 'after_setup_theme', 'gamer_central_setup' );
 
 /* ===== Community Discussion System ===== */
