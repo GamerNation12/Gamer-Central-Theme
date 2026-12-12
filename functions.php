@@ -138,6 +138,7 @@ if ( ! function_exists( 'gc_start_discussion_form' ) ) :
         ob_start();
         ?>
         <div style="background:#f472b6;color:#fff;padding:8px;margin-bottom:8px;border-radius:4px;font-size:12px;font-family:monospace;">GC_DEBUG: gc_start_discussion_form rendering</div>
+        <script>console.log('GC_DEBUG: gc_start_discussion_form shortcode rendered');</script>
         <?php echo $message; ?>
         <div class="discussion-form-wrap">
             <h2 class="discussion-form-title">Start a New Discussion</h2>
@@ -180,11 +181,13 @@ if ( ! function_exists( 'gc_discussions_list_shortcode' ) ) :
         ) );
 
         if ( empty( $discussions ) ) {
-            return '<p>No discussions yet. Be the first to start one!</p>';
+            return '<div style="background:#ef4444;color:#fff;padding:8px;margin-bottom:8px;border-radius:4px;font-size:12px;font-family:monospace;">GC_DEBUG: gc_discussions_list shortcode rendered - no discussions</div><script>console.log(\'GC_DEBUG: gc_discussions_list shortcode rendered - no discussions\');</script><p>No discussions yet. Be the first to start one!</p>';
         }
 
         ob_start();
         ?>
+        <div style="background:#22d3ee;color:#000;padding:8px;margin-bottom:8px;border-radius:4px;font-size:12px;font-family:monospace;">GC_DEBUG: gc_discussions_list shortcode rendered</div>
+        <script>console.log('GC_DEBUG: gc_discussions_list shortcode rendered');</script>
         <div class="discussions-list">
             <?php foreach ( $discussions as $discussion ) : ?>
                 <article class="discussion-item">
