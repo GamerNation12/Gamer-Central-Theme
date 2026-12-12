@@ -751,17 +751,6 @@ function my_yt_flush_rewrite_rules() {
 }
 
 add_filter( 'template_include', 'my_yt_watch_template' );
-add_filter( 'template_include', 'my_yt_videos_page_template' );
-function my_yt_videos_page_template( $template ) {
-    $videos_page = (int) get_option( 'gc_videos_page', 0 );
-    if ( $videos_page > 0 && is_page( $videos_page ) ) {
-        $archive = locate_template( 'archive-video.php' );
-        if ( $archive ) {
-            return $archive;
-        }
-    }
-    return $template;
-}
 add_filter( 'template_include', 'gamer_central_account_template' );
 function gamer_central_account_template( $template ) {
     $is_account_page = is_page_template( 'account.php' )
