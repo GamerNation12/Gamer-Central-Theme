@@ -2228,3 +2228,178 @@ body.light .account-btn-secondary:hover {
     border-color: #3b82f6;
     color: #fff;
 }
+
+/* ===== Community Discussion Page ===== */
+.community-discussion {
+    max-width: 800px;
+    margin: 0 auto 48px;
+}
+
+.community-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #f3f4f6;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+}
+
+.community-desc {
+    font-size: 18px;
+    color: #cbd5e1;
+    margin: 0 0 32px;
+    line-height: 1.6;
+}
+
+.no-comments {
+    text-align: center;
+    padding: 60px 24px;
+    color: #9ca3af;
+    font-size: 16px;
+}
+
+body.light .community-discussion {
+    max-width: 800px;
+    margin: 0 auto 48px;
+}
+
+body.light .community-title { color: #0f172a; }
+body.light .community-desc { color: #475569; }
+body.light .no-comments { color: #64748b; }
+
+/* WordPress comment styles to match theme */
+.comment-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+}
+
+.comment-list li.comment {
+    background: var(--gamer-surface);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.comment-list li.comment .comment-author {
+    font-weight: 700;
+    font-size: 16px;
+    color: #f3f4f6;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.comment-list li.comment .comment-date {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.comment-list li.comment .comment-content {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #e5e7eb;
+    margin-bottom: 12px;
+}
+
+.comment-reply-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gamer-primary);
+    text-decoration: none;
+}
+
+.comment-reply-link:hover {
+    text-decoration: underline;
+    color: var(--gamer-accent);
+}
+
+.comment-respond {
+    background: var(--gamer-surface);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    padding: 28px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    margin-top: 32px;
+}
+
+.comment-respond h3.comment-reply-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f3f4f6;
+    margin: 0 0 20px;
+}
+
+.comment-form-comment label,
+.comment-form-author label,
+.comment-form-email label,
+.comment-form-url label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.comment-form-comment textarea,
+.comment-form-author input,
+.comment-form-email input,
+.comment-form-url input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--gamer-bg);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    color: #f3f4f6;
+    font-size: 15px;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+}
+
+.comment-form-comment textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.comment-form-submit {
+    background: var(--gamer-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--gamer-radius);
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition-speed) ease;
+}
+
+.comment-form-submit:hover {
+    background: var(--gamer-accent);
+}
+
+body.light .comment-list li.comment {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #0f172a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.light .comment-list li.comment .comment-author { color: #0f172a; }
+body.light .comment-list li.comment .comment-date { color: #64748b; }
+body.light .comment-list li.comment .comment-content { color: #334155; }
+
+body.light .comment-respond { background: #ffffff; border-color: #e2e8f0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
+body.light .comment-respond h3.comment-reply-title { color: #0f172a; }
+
+body.light .comment-form-comment textarea,
+body.light .comment-form-author input,
+body.light .comment-form-email input,
+body.light .comment-form-url input {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #0f172a;
+}
