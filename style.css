@@ -2794,3 +2794,294 @@ body.light .reply-item-author { color: #0f172a !important; }
         text-align: center;
     }
 }
+
+/* ===== bbPress - Dark Gaming Theme Styling ===== */
+#bbpress-forums,
+.bbp-wrapper {
+    background: var(--gamer-surface);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    color: #f3f4f6;
+    padding: 24px;
+    margin-bottom: 28px;
+}
+
+#bbpress-forums h1,
+#bbpress-forums h2,
+#bbpress-forums h3,
+#bbpress-forums h4 {
+    color: #ffffff;
+    margin-top: 0;
+}
+
+#bbpress-forums .bbp-topic-header,
+#bbpress-forums .bbp-reply-header {
+    background: var(--gamer-bg);
+    border-bottom: 1px solid var(--gamer-border);
+    padding: 16px;
+    border-radius: var(--gamer-radius) var(--gamer-radius) 0 0;
+}
+
+#bbpress-forums .bbp-topic-title,
+#bbpress-forums .bbp-reply-title {
+    color: #60a5fa;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+#bbpress-forums .bbp-topic-content,
+#bbpress-forums .bbp-reply-content {
+    background: var(--gamer-bg);
+    border: 1px solid var(--gamer-border);
+    border-radius: 0 0 var(--gamer-radius) var(--gamer-radius);
+    padding: 20px;
+    color: #e5e7eb;
+    line-height: 1.6;
+}
+
+#bbpress-forums .bbp-topic-author,
+#bbpress-forums .bbp-reply-author {
+    float: left;
+    width: 120px;
+    text-align: center;
+    padding: 16px 12px;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+#bbpress-forums .bbp-topic-author a,
+#bbpress-forums .bbp-reply-author a {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#bbpress-forums .bbp-topic-content,
+#bbpress-forums .bbp-reply-content {
+    margin-left: 120px;
+}
+
+#bbpress-forums .bbp-topic-meta,
+#bbpress-forums .bbp-reply-meta {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 8px;
+    border-top: 1px solid var(--gamer-border);
+    padding-top: 8px;
+}
+
+#bbpress-forums .bbp-topic-tags {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+#bbpress-forums .bbp-topic-tags a {
+    color: var(--gamer-primary);
+    text-decoration: none;
+}
+
+#bbpress-forums .bbp-topic-tags a:hover {
+    text-decoration: underline;
+}
+
+#bbpress-forums .bbp-admin-links,
+#bbpress-forums .bbp-topic-admin-links {
+    float: right;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+#bbpress-forums .bbp-admin-links a,
+#bbpress-forums .bbp-topic-admin-links a {
+    color: #6b7280;
+    text-decoration: none;
+    margin-left: 8px;
+}
+
+#bbpress-forums .bbp-admin-links a:hover {
+    color: var(--gamer-primary);
+}
+
+#bbpress-forums .bbp-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 24px;
+}
+
+#bbpress-forums .bbp-pagination .page-numbers,
+#bbpress-forums .bbp-pagination .bbp-page-numbers {
+    padding: 6px 12px;
+    border: 1px solid var(--gamer-border);
+    border-radius: 6px;
+    background: var(--gamer-bg);
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+#bbpress-forums .bbp-pagination .page-numbers.current,
+#bbpress-forums .bbp-pagination .page-numbers:hover {
+    background: var(--gamer-primary);
+    border-color: var(--gamer-primary);
+    color: #fff;
+}
+
+#bbpress-forums .bbp-submit-wrapper {
+    margin-top: 24px;
+    text-align: right;
+}
+
+#bbpress-forums .bbp-submit-wrapper button {
+    background: var(--gamer-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--gamer-radius);
+    padding: 10px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-speed) ease;
+}
+
+#bbpress-forums .bbp-submit-wrapper button:hover {
+    background: var(--gamer-accent);
+}
+
+#bbpress-forums .bbp-topic-form,
+#bbpress-forums .bbp-reply-form {
+    background: var(--gamer-bg);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    padding: 24px;
+}
+
+#bbpress-forums .bbp-topic-form label,
+#bbpress-forums .bbp-reply-form label {
+    color: #e5e7eb;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+#bbpress-forums .bbp-topic-form input,
+#bbpress-forums .bbp-topic-form textarea,
+#bbpress-forums .bbp-reply-form input,
+#bbpress-forums .bbp-reply-form textarea {
+    background: var(--gamer-bg);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    color: #f3f4f6;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+}
+
+#bbpress-forums .bbp-topic-form input:focus,
+#bbpress-forums .bbp-topic-form textarea:focus,
+#bbpress-forums .bbp-reply-form input:focus,
+#bbpress-forums .bbp-reply-form textarea:focus {
+    outline: none;
+    border-color: var(--gamer-primary);
+    box-shadow: 0 0 0 3px var(--gamer-glow);
+}
+
+#bbpress-forums .bbp-topic-form textarea,
+#bbpress-forums .bbp-reply-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+#bbpress-forums .bbp-no-topics,
+#bbpress-forums .bbp-no-replies {
+    text-align: center;
+    padding: 40px 20px;
+    color: #9ca3af;
+}
+
+#bbpress-forums .bbp-forum-title,
+#bbpress-forums .bbp-topic-title {
+    color: #ffffff;
+}
+
+#bbpress-forums .bbp-forum-description,
+#bbpress-forums .bbp-topic-excerpt {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+#bbpress-forums .bbp-topic-started-by,
+#bbpress-forums .bbp-topic-freshness-author {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+#bbpress-forums .bbp-topic-started-by a,
+#bbpress-forums .bbp-topic-freshness-author a {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#bbpress-forums .bbp-topic-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 8px;
+}
+
+body.light #bbpress-forums,
+body.light .bbp-wrapper {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.light #bbpress-forums .bbp-topic-header,
+body.light #bbpress-forums .bbp-reply-header {
+    background: #f8fafc !important;
+    border-bottom-color: #e2e8f0 !important;
+}
+
+body.light #bbpress-forums .bbp-topic-content,
+body.light #bbpress-forums .bbp-reply-content {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #334155 !important;
+}
+
+body.light #bbpress-forums .bbp-topic-title,
+body.light #bbpress-forums .bbp-reply-title {
+    color: #0f172a !important;
+}
+
+body.light #bbpress-forums .bbp-topic-author a,
+body.light #bbpress-forums .bbp-reply-author a {
+    color: #0f172a !important;
+}
+
+body.light #bbpress-forums .bbp-topic-form,
+body.light #bbpress-forums .bbp-reply-form {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+
+body.light #bbpress-forums .bbp-topic-form label,
+body.light #bbpress-forums .bbp-reply-form label {
+    color: #334155 !important;
+}
+
+body.light #bbpress-forums .bbp-topic-form input,
+body.light #bbpress-forums .bbp-topic-form textarea,
+body.light #bbpress-forums .bbp-reply-form input,
+body.light #bbpress-forums .bbp-reply-form textarea {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+}
