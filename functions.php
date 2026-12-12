@@ -124,6 +124,7 @@ if ( ! function_exists( 'gc_start_discussion_form' ) ) :
             }
         }
 
+        $html = '';
         $html .= $message;
         $html .= '<div class="discussion-form-wrap">';
         $html .= '<h2 class="discussion-form-title">Start a New Discussion</h2>';
