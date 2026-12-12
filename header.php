@@ -38,28 +38,9 @@
                     'theme_location' => 'menu-1',
                     'menu_id'        => 'primary-menu',
                     'fallback_cb'    => false,
+                    'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
                 )
             );
             ?>
-            <?php if ( is_user_logged_in() ) : ?>
-                <a href="<?php echo esc_url( home_url( '/account/' ) ); ?>" class="nav-account-link" title="Account">
-                    <span class="nav-account-icon">
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
-                    <span class="nav-account-text"><?php echo esc_html( wp_get_current_user()->display_name ); ?></span>
-                </a>
-            <?php else : ?>
-                <a href="<?php echo esc_url( home_url( '/login' ) ); ?>" class="nav-login-link" title="Login">
-                    <span class="nav-login-icon">
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
-                    <span class="login-text">Login</span>
-                </a>
-            <?php endif; ?>
         </nav>
     </header>
