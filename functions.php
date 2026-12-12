@@ -42,6 +42,161 @@ function gamer_central_setup() {
 }
 add_action( 'after_setup_theme', 'gamer_central_setup' );
 
+/* ===== Community Discussion System ===== */
+
+if ( ! function_exists( 'gc_register_discussion_post_type' ) ) :
+    function gc_register_discussion_post_type() {
+        register_post_type( 'community_discussion', array(
+            'labels' => array(
+                'name'               => 'Discussions',
+                'singular_name'      => 'Discussion',
+                'add_new'            => 'Start Discussion',
+                'add_new_item'       => 'Start New Discussion',
+                'edit_item'          => 'Edit Discussion',
+                'new_item'           => 'New Discussion',
+                'view_item'          => 'View Discussion',
+                'search_items'       => 'Search Discussions',
+                'not_found'          => 'No discussions found.',
+                'not_found_in_trash' => 'No discussions found in trash.',
+            ),
+            'public'         => true,
+            'publicly_queryable' => true,
+            'show_ui'        => true,
+            'show_in_menu'   => true,
+            'show_in_nav_menus' => true,
+            'show_in_admin_bar' => true,
+            'menu_position'  => 25,
+            'menu_icon'      => 'dashicons-groups',
+            'capability_type'=> 'post',
+            'map_meta_cap'   => true,
+            'hierarchical'   => false,
+            'supports'       => array( 'title', 'editor', 'author', 'comments', 'revisions' ),
+            'has_archive'    => true,
+            'rewrite'        => array( 'slug' => 'discussions' ),
+            'query_var'      => true,
+        ) );
+    }
+    add_action( 'init', 'gc_register_discussion_post_type' );
+endif;
+
+if ( ! function_exists( 'gc_flush_discussion_rewrite' ) ) :
+    function gc_flush_discussion_rewrite() {
+        gc_register_discussion_post_type();
+        flush_rewrite_rules();
+    }
+    register_activation_hook( __FILE__, 'gc_flush_discussion_rewrite' );
+endif;
+
+/**
+ * Frontend form to start a new discussion
+ */
+if ( ! function_exists( 'gc_start_discussion_form' ) ) :
+    function gc_start_discussion_form() {
+        if ( ! is_user_logged_in() ) {
+            return '<p><a href="' . esc_url( wp_login_url( get_permalink() ) ) . '" class="btn btn-primary">Log in to start a discussion</a></p>';
+        }
+
+        $message = '';
+        if ( isset( $_POST['gc_start_discussion'] ) && check_admin_referer( 'gc_start_discussion_nonce' ) ) {
+            $title   = sanitize_text_field( $_POST['gc_discussion_title'] ?? '' );
+            $content = sanitize_textarea_field( $_POST['gc_discussion_content'] ?? '' );
+
+            if ( empty( $title ) || empty( $content ) ) {
+                $message = '<div class="notice notice-error"><p>Please fill in both title and content.</p></div>';
+            } else {
+                $post_id = wp_insert_post( array(
+                    'post_title'   => $title,
+                    'post_content' => $content,
+                    'post_status'  => 'publish',
+                    'post_type'    => 'community_discussion',
+                    'post_author'  => get_current_user_id(),
+                ) );
+
+                if ( ! is_wp_error( $post_id ) ) {
+                    $message = '<div class="notice notice-success"><p>Discussion started! <a href="' . esc_url( get_permalink( $post_id ) ) . '">View it</a></p></div>';
+                } else {
+                    $message = '<div class="notice notice-error"><p>Failed to create discussion.</p></div>';
+                }
+            }
+        }
+
+        ob_start();
+        ?>
+        <?php echo $message; ?>
+        <div class="discussion-form-wrap">
+            <h2 class="discussion-form-title">Start a New Discussion</h2>
+            <form method="post" action="">
+                <?php wp_nonce_field( 'gc_start_discussion_nonce' ); ?>
+                <div class="discussion-form-field">
+                    <label for="gc_discussion_title">Title</label>
+                    <input type="text" name="gc_discussion_title" id="gc_discussion_title" required placeholder="What's on your mind?" />
+                </div>
+                <div class="discussion-form-field">
+                    <label for="gc_discussion_content">Content</label>
+                    <textarea name="gc_discussion_content" id="gc_discussion_content" required rows="6" placeholder="Share your thoughts with the community..."></textarea>
+                </div>
+                <input type="hidden" name="gc_start_discussion" value="1" />
+                <button type="submit" class="btn btn-primary">Start Discussion</button>
+            </form>
+        </div>
+        <?php
+        return ob_get_clean();
+    }
+    add_shortcode( 'gc_start_discussion', 'gc_start_discussion_form' );
+endif;
+
+/**
+ * Shortcode to list recent discussions
+ */
+if ( ! function_exists( 'gc_discussions_list_shortcode' ) ) :
+    function gc_discussions_list_shortcode( $atts ) {
+        $atts = shortcode_atts( array(
+            'posts_per_page' => 10,
+        ), $atts, 'gc_discussions_list' );
+
+        $discussions = get_posts( array(
+            'post_type'      => 'community_discussion',
+            'posts_per_page' => intval( $atts['posts_per_page'] ),
+            'post_status'    => 'publish',
+            'orderby'        => 'date',
+            'order'          => 'DESC',
+        ) );
+
+        if ( empty( $discussions ) ) {
+            return '<p>No discussions yet. Be the first to start one!</p>';
+        }
+
+        ob_start();
+        ?>
+        <div class="discussions-list">
+            <?php foreach ( $discussions as $discussion ) : ?>
+                <article class="discussion-item">
+                    <h3 class="discussion-item-title"><a href="<?php echo esc_url( get_permalink( $discussion->ID ) ); ?>"><?php echo esc_html( $discussion->post_title ); ?></a></h3>
+                    <div class="discussion-item-meta">
+                        <span class="discussion-item-author"><?php echo esc_html( get_the_author_meta( 'display_name', $discussion->post_author ) ); ?></span>
+                        <span class="discussion-item-date"><?php echo esc_html( get_the_date( '', $discussion->ID ) ); ?></span>
+                        <span class="discussion-item-comments"><?php echo esc_html( get_comments_number( $discussion->ID ) ); ?> comments</span>
+                    </div>
+                    <div class="discussion-item-excerpt"><?php echo esc_html( wp_trim_words( $discussion->post_content, 25 ) ); ?></div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+        <?php
+        return ob_get_clean();
+    }
+    add_shortcode( 'gc_discussions_list', 'gc_discussions_list_shortcode' );
+endif;
+
+/**
+ * Add discussion custom post type CSS body class
+ */
+add_filter( 'body_class', function( $classes ) {
+    if ( is_singular( 'community_discussion' ) || is_post_type_archive( 'community_discussion' ) ) {
+        $classes[] = 'community-discussion-page';
+    }
+    return $classes;
+} );
+
 function gamer_central_widgets_init() {
     register_sidebar(
         array(
