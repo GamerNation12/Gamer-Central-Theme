@@ -89,6 +89,18 @@ if ( ! function_exists( 'gc_flush_discussion_rewrite' ) ) :
 endif;
 
 /**
+ * Auto-flush permalinks on theme activation/update so /community/ works immediately.
+ */
+add_action( 'init', function() {
+    $theme_version = '3.7';
+    $flushed_version = get_option( 'gc_permalinks_flushed_version', '' );
+    if ( $flushed_version !== $theme_version ) {
+        flush_rewrite_rules();
+        update_option( 'gc_permalinks_flushed_version', $theme_version );
+    }
+}, 15 );
+
+/**
  * Frontend form to start a new discussion
  */
 if ( ! function_exists( 'gc_start_discussion_form' ) ) :
