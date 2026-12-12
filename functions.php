@@ -263,9 +263,108 @@ if ( ! function_exists( 'my_yt_format_count' ) ) :
         if ( $num >= 1000 ) {
             return round( $num / 1000, 1 ) . 'K';
         }
-        return number_format_i18n( $num );
+    return number_format_i18n( $num );
+}
+
+endif;
+
+if ( ! function_exists( 'gc_temp_download_yt_video' ) ) :
+    /**
+     * Attempt to temp-download a YouTube video via yt-dlp for local playback.
+     * Returns the local file path on success, false on failure.
+     * Files are cleaned up after 1 hour.
+     */
+    function gc_temp_download_yt_video( $video_id ) {
+        $cache_dir = WP_CONTENT_DIR . '/cache/gamer-central-yt/';
+        if ( ! is_dir( $cache_dir ) ) {
+            @mkdir( $cache_dir, 0755, true );
+            @file_put_contents( $cache_dir . 'index.php', '<?php // Silence is golden.' );
+        }
+
+        $cache_file = $cache_dir . $video_id . '.mp4';
+        $meta_file  = $cache_dir . $video_id . '.json';
+
+        // Use cached copy if still fresh (under 1 hour)
+        if ( file_exists( $cache_file ) && file_exists( $meta_file ) ) {
+            $meta = json_decode( file_get_contents( $meta_file ), true );
+            if ( $meta && isset( $meta['fetched_at'] ) && ( time() - $meta['fetched_at'] < 3600 ) ) {
+                return $cache_file;
+            }
+        }
+
+        // yt-dlp must be installed on the server; most shared/FTP hosts won't have it.
+        $yt_dlp = trim( get_option( 'gc_yt_dlp_path', 'yt-dlp' ) );
+        if ( ! function_exists( 'exec' ) || ! @file_exists( $yt_dlp ) && ! @shell_exec( 'which ' . escapeshellcmd( $yt_dlp ) ) ) {
+            return false;
+        }
+
+        $url = 'https://www.youtube.com/watch?v=' . $video_id;
+        $tmp_file = $cache_dir . $video_id . '.%(ext)s';
+
+        $cmd = sprintf(
+            '%s -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best" --merge-output-format mp4 -o %s --no-playlist --quiet --no-warnings %s',
+            escapeshellcmd( $yt_dlp ),
+            escapeshellarg( $tmp_file ),
+            escapeshellarg( $url )
+        );
+
+        $output = null;
+        $return_var = null;
+        exec( $cmd . ' 2>&1', $output, $return_var );
+
+        if ( $return_var !== 0 ) {
+            return false;
+        }
+
+        // Find the downloaded file
+        $downloaded = glob( $cache_dir . $video_id . '.*' );
+        $mp4 = null;
+        foreach ( $downloaded as $f ) {
+            if ( pathinfo( $f, PATHINFO_EXTENSION ) === 'mp4' ) {
+                $mp4 = $f;
+                break;
+            }
+        }
+
+        if ( ! $mp4 || ! file_exists( $mp4 ) ) {
+            return false;
+        }
+
+        // Rename to predictable name
+        @rename( $mp4, $cache_file );
+
+        // Remove any leftover temp parts
+        foreach ( $downloaded as $f ) {
+            if ( $f !== $cache_file ) {
+                @unlink( $f );
+            }
+        }
+
+        @file_put_contents( $meta_file, json_encode( array( 'fetched_at' => time(), 'video_id' => $video_id ) ) );
+
+        return $cache_file;
     }
 endif;
+
+if ( ! function_exists( 'gc_cleanup_temp_downloads' ) ) :
+    /**
+     * Delete temp downloads older than 1 hour.
+     */
+    function gc_cleanup_temp_downloads() {
+        $cache_dir = WP_CONTENT_DIR . '/cache/gamer-central-yt/';
+        if ( ! is_dir( $cache_dir ) ) {
+            return;
+        }
+        $files = glob( $cache_dir . '*' );
+        foreach ( $files as $file ) {
+            if ( is_file( $file ) && ( time() - filemtime( $file ) > 3600 ) ) {
+                @unlink( $file );
+            }
+        }
+    }
+endif;
+
+add_action( 'shutdown', 'gc_cleanup_temp_downloads' );
 
 if ( ! function_exists( 'my_yt_fetch_all_videos_api' ) ) :
     /**
@@ -601,14 +700,29 @@ function my_yt_watch_template( $template ) {
         <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="video-back">&larr; Back to Videos</a>
         <article class="video-watch-card">
             <div class="video-player-wrap">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>?rel=0&amp;modestbranding=1&amp;showinfo=0&amp;autoplay=1&amp;muted=1"
-                    title="<?php echo esc_attr( $video['title'] ); ?>"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen
-                    loading="lazy"
-                    style="width:100%;height:100%;border:0;border-radius:0;display:block;">
-                </iframe>
+                <?php
+                $local_video = gc_temp_download_yt_video( $video['id'] );
+                if ( $local_video ) :
+                    ?>
+                    <video
+                        class="video-local"
+                        src="<?php echo esc_url( content_url( 'cache/gamer-central-yt/' . $video['id'] . '.mp4' ) ); ?>"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        poster="https://i.ytimg.com/vi/<?php echo esc_attr( $video['id'] ); ?>/hqdefault.jpg"
+                        style="width:100%;height:100%;border:0;border-radius:0;display:block;background:#000;">
+                    </video>
+                <?php else : ?>
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>?rel=0&amp;modestbranding=1&amp;showinfo=0&amp;autoplay=1&amp;muted=1"
+                        title="<?php echo esc_attr( $video['title'] ); ?>"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        loading="lazy"
+                        style="width:100%;height:100%;border:0;border-radius:0;display:block;">
+                    </iframe>
+                <?php endif; ?>
             </div>
             <h1 class="video-watch-title"><?php echo esc_html( $video['title'] ); ?></h1>
             <div class="video-watch-stats">
@@ -696,6 +810,7 @@ add_action( 'admin_init', function() {
     register_setting( 'my_yt_settings_group', 'gc_videos_page', 'absint' );
     register_setting( 'my_yt_settings_group', 'gc_home_videos_count', 'absint' );
     register_setting( 'my_yt_settings_group', 'gc_home_videos_columns', 'absint' );
+    register_setting( 'my_yt_settings_group', 'gc_yt_dlp_path', 'sanitize_text_field' );
 } );
 
 function my_yt_render_settings_page() {
@@ -783,6 +898,13 @@ function my_yt_render_settings_page() {
                             <option value="3" <?php selected( (int) get_option( 'gc_home_videos_columns', 3 ), 3 ); ?>>3 columns</option>
                             <option value="4" <?php selected( (int) get_option( 'gc_home_videos_columns', 3 ), 4 ); ?>>4 columns</option>
                         </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="gc_yt_dlp_path">yt-dlp Path</label></th>
+                    <td>
+                        <input type="text" name="gc_yt_dlp_path" id="gc_yt_dlp_path" value="<?php echo esc_attr( get_option( 'gc_yt_dlp_path', 'yt-dlp' ) ); ?>" class="regular-text" placeholder="yt-dlp" />
+                        <p class="description">Full path to the yt-dlp binary on your server (e.g. /usr/local/bin/yt-dlp). Leave as 'yt-dlp' if it is in your system PATH. Required for temp video downloads.</p>
                     </td>
                 </tr>
             </table>

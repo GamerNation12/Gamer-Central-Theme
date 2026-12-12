@@ -1707,49 +1707,14 @@ body.light .filter-chip.active {
     outline: none;
 }
 
-.video-custom-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(9, 13, 22, 0.35), rgba(9, 13, 22, 0.7));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 10;
-    transition: opacity var(--transition-speed) ease, background var(--transition-speed) ease;
+.video-local {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    display: block;
     outline: none;
-}
-
-.video-custom-overlay:hover {
-    background: linear-gradient(to bottom, rgba(9, 13, 22, 0.2), rgba(9, 13, 22, 0.55));
-}
-
-.video-custom-play {
-    width: 80px;
-    height: 80px;
-    background: var(--gamer-primary);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.45), 0 8px 24px rgba(0, 0, 0, 0.5);
-    transition: transform var(--transition-speed) ease, background var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
-    outline: none;
-}
-
-.video-custom-play:hover {
-    transform: scale(1.1);
-    background: var(--gamer-accent);
-    box-shadow: 0 0 45px rgba(96, 165, 250, 0.6), 0 12px 32px rgba(0, 0, 0, 0.6);
-}
-
-.video-custom-play svg {
-    margin-left: 2px;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
-}
-
-.video-custom-play svg path {
-    fill: #ffffff;
+    background: #000;
 }
 
 .video-watch-title {
