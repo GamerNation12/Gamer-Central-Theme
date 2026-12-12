@@ -601,15 +601,8 @@ function my_yt_watch_template( $template ) {
         <a href="<?php echo esc_url( home_url( '/videos/' ) ); ?>" class="video-back">&larr; Back to Videos</a>
         <article class="video-watch-card">
             <div class="video-player-wrap">
-                <div class="video-custom-overlay" id="yt-custom-overlay-<?php echo esc_attr( $video['id'] ); ?>">
-                    <div class="video-custom-play">
-                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M8 5.14L19 12L8 18.86V5.14Z" fill="#ffffff"/>
-                        </svg>
-                    </div>
-                </div>
                 <iframe
-                    src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>?rel=0&amp;modestbranding=1&amp;showinfo=0&amp;autoplay=0"
+                    src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr( $video['id'] ); ?>?rel=0&amp;modestbranding=1&amp;showinfo=0&amp;autoplay=1&amp;muted=1"
                     title="<?php echo esc_attr( $video['title'] ); ?>"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen
@@ -617,16 +610,6 @@ function my_yt_watch_template( $template ) {
                     style="width:100%;height:100%;border:0;border-radius:0;display:block;">
                 </iframe>
             </div>
-            <script>
-                (function() {
-                    var overlay = document.getElementById('yt-custom-overlay-<?php echo esc_js( $video['id'] ); ?>');
-                    if (overlay) {
-                        overlay.addEventListener('click', function() {
-                            overlay.style.display = 'none';
-                        });
-                    }
-                })();
-            </script>
             <h1 class="video-watch-title"><?php echo esc_html( $video['title'] ); ?></h1>
             <div class="video-watch-stats">
                 <span class="video-stat" title="Views"><svg class="stat-icon stat-views" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="1" stroke="currentColor" stroke-width="2.5"/><path d="M2 12c0 4 4 8 8 8s8-4 8-8-4-8-8-8-8 4-8 8Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> <?php echo esc_html( my_yt_format_count( $video['views'] ?? 0 ) ); ?></span>
