@@ -468,7 +468,7 @@ if ( ! function_exists( 'my_yt_channel_videos_shortcode' ) ):
     function my_yt_channel_videos_shortcode( $atts ) {
         $atts = shortcode_atts( array(
             'channel_id' => 'UCdg6l1t3cU2-DAjmxTitw8A',
-            'count'      => 0,
+            'count'      => 4,
             'columns'    => 3,
         ), $atts, 'my_youtube_videos' );
 
