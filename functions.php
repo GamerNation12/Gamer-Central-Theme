@@ -138,7 +138,7 @@ if ( ! function_exists( 'gc_start_discussion_form' ) ) :
 
         ob_start();
         ?>
-        <div style="background:#ff0000;color:#ffffff;padding:16px;margin-bottom:16px;border-radius:4px;font-size:16px;font-weight:bold;text-align:center;">GC_DEBUG: gc_start_discussion_form SHORTCODE IS RENDERING - CREATE DISCUSSION FORM BELOW</div>
+        <div style="background:#ff0000;color:#ffffff;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(255,0,0,0.6);">!!! GC_DEBUG: gc_start_discussion_form SHORTCODE IS RENDERING - CREATE DISCUSSION FORM BELOW !!!</div>
         <script>console.log('GC_DEBUG: gc_start_discussion_form shortcode rendered');</script>
         <?php echo $message; ?>
         <div class="discussion-form-wrap">
@@ -187,7 +187,7 @@ if ( ! function_exists( 'gc_discussions_list_shortcode' ) ) :
 
         ob_start();
         ?>
-        <div style="background:#00ff00;color:#000000;padding:16px;margin-bottom:16px;border-radius:4px;font-size:16px;font-weight:bold;text-align:center;">GC_DEBUG: gc_discussions_list SHORTCODE IS RENDERING - DISCUSSIONS LIST BELOW</div>
+        <div style="background:#00ff00;color:#000000;padding:24px;margin:24px 0;border:4px solid #ffffff;border-radius:8px;font-size:24px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(0,255,0,0.6);">!!! GC_DEBUG: gc_discussions_list SHORTCODE IS RENDERING - DISCUSSIONS LIST BELOW !!!</div>
         <script>console.log('GC_DEBUG: gc_discussions_list shortcode rendered');</script>
         <div class="discussions-list">
             <?php foreach ( $discussions as $discussion ) : ?>
