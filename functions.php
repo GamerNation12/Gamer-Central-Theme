@@ -94,7 +94,7 @@ endif;
  * Auto-flush permalinks on theme activation/update so /community/ works immediately.
  */
 add_action( 'init', function() {
-    $theme_version = '3.10';
+    $theme_version = '3.11';
     $flushed_version = get_option( 'gc_permalinks_flushed_version', '' );
     if ( $flushed_version !== $theme_version ) {
         flush_rewrite_rules();
