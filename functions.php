@@ -72,7 +72,7 @@ if ( ! function_exists( 'gc_register_discussion_post_type' ) ) :
             'hierarchical'   => false,
             'supports'       => array( 'title', 'editor', 'author', 'comments', 'revisions' ),
             'has_archive'    => true,
-            'rewrite'        => array( 'slug' => 'discussions' ),
+            'rewrite'        => array( 'slug' => 'community' ),
             'query_var'      => true,
         ) );
     }
