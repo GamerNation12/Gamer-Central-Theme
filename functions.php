@@ -153,7 +153,6 @@ endif;
  */
 if ( ! function_exists( 'gc_discussions_list_shortcode' ) ) :
     function gc_discussions_list_shortcode( $atts ) {
-        error_log('GC_DEBUG: gc_discussions_list_shortcode called');
         $atts = shortcode_atts( array(
             'posts_per_page' => 10,
         ), $atts, 'gc_discussions_list' );
@@ -187,6 +186,169 @@ if ( ! function_exists( 'gc_discussions_list_shortcode' ) ) :
         return $html;
     }
     add_shortcode( 'gc_discussions_list', 'gc_discussions_list_shortcode' );
+endif;
+
+/**
+ * Extend nonce life to 7 days so links don't expire quickly
+ */
+add_filter( 'nonce_life', function() {
+    return 7 * DAY_IN_SECONDS;
+} );
+
+/**
+ * Enable comments on community_discussion post type (replies)
+ */
+add_action( 'init', function() {
+    $post_type_object = get_post_type_object( 'community_discussion' );
+    if ( $post_type_object ) {
+        $post_type_object->supports[] = 'comments';
+    }
+} );
+
+/**
+ * Frontend form to edit a discussion
+ */
+if ( ! function_exists( 'gc_edit_discussion_form' ) ) :
+    function gc_edit_discussion_form( $atts ) {
+        $atts = shortcode_atts( array(
+            'id' => 0,
+        ), $atts, 'gc_edit_discussion' );
+
+        if ( ! is_user_logged_in() ) {
+            return '<p><a href="' . esc_url( wp_login_url( get_permalink() ) ) . '" class="btn btn-primary">Log in</a></p>';
+        }
+
+        $discussion = get_post( $atts['id'] );
+        if ( ! $discussion || $discussion->post_type !== 'community_discussion' ) {
+            return '<p>Discussion not found.</p>';
+        }
+
+        if ( $discussion->post_author !== get_current_user_id() && ! current_user_can( 'manage_options' ) ) {
+            return '<p>You do not have permission to edit this discussion.</p>';
+        }
+
+        $message = '';
+        if ( isset( $_POST['gc_edit_discussion'] ) && check_admin_referer( 'gc_edit_discussion_nonce' ) ) {
+            $title   = sanitize_text_field( $_POST['gc_discussion_title'] ?? '' );
+            $content = sanitize_textarea_field( $_POST['gc_discussion_content'] ?? '' );
+
+            if ( empty( $title ) || empty( $content ) ) {
+                $message = '<div class="notice notice-error"><p>Please fill in both title and content.</p></div>';
+            } else {
+                $updated = wp_update_post( array(
+                    'ID'           => $atts['id'],
+                    'post_title'   => $title,
+                    'post_content' => $content,
+                ) );
+
+                if ( ! is_wp_error( $updated ) ) {
+                    $message = '<div class="notice notice-success"><p>Discussion updated!</p></div>';
+                } else {
+                    $message = '<div class="notice notice-error"><p>Failed to update discussion.</p></div>';
+                }
+            }
+        }
+
+        $html = '';
+        $html .= $message;
+        $html .= '<div class="discussion-form-wrap">';
+        $html .= '<h2 class="discussion-form-title">Edit Discussion</h2>';
+        $html .= '<form method="post" action="">';
+        $html .= wp_nonce_field( 'gc_edit_discussion_nonce', true );
+        $html .= '<input type="hidden" name="gc_edit_discussion" value="1" />';
+        $html .= '<div class="discussion-form-field">';
+        $html .= '<label for="gc_discussion_title">Title</label>';
+        $html .= '<input type="text" name="gc_discussion_title" id="gc_discussion_title" required value="' . esc_attr( $discussion->post_title ) . '" />';
+        $html .= '</div>';
+        $html .= '<div class="discussion-form-field">';
+        $html .= '<label for="gc_discussion_content">Content</label>';
+        $html .= '<textarea name="gc_discussion_content" id="gc_discussion_content" required rows="6">' . esc_textarea( $discussion->post_content ) . '</textarea>';
+        $html .= '</div>';
+        $html .= '<button type="submit" class="btn btn-primary">Save Changes</button>';
+        $html .= '</form>';
+        $html .= '</div>';
+
+        return $html;
+    }
+    add_shortcode( 'gc_edit_discussion', 'gc_edit_discussion_form' );
+endif;
+
+/**
+ * Delete a discussion
+ */
+add_action( 'template_redirect', function() {
+    if ( ! is_user_logged_in() || ! isset( $_POST['gc_delete_discussion'] ) ) {
+        return;
+    }
+
+    check_admin_referer( 'gc_delete_discussion_nonce' );
+
+    $discussion_id = intval( $_POST['discussion_id'] ?? 0 );
+    $discussion    = get_post( $discussion_id );
+
+    if ( $discussion && $discussion->post_type === 'community_discussion' ) {
+        if ( $discussion->post_author === get_current_user_id() || current_user_can( 'manage_options' ) ) {
+            wp_delete_post( $discussion_id, true );
+            wp_safe_redirect( home_url( '/' ) );
+            exit;
+        }
+    }
+} );
+
+/**
+ * React to a discussion (like/unlike via post meta)
+ */
+add_action( 'template_redirect', function() {
+    if ( ! is_user_logged_in() || ! isset( $_POST['gc_react_discussion'] ) ) {
+        return;
+    }
+
+    check_admin_referer( 'gc_react_discussion_nonce' );
+
+    $discussion_id = intval( $_POST['discussion_id'] ?? 0 );
+    $user_id       = get_current_user_id();
+    $reaction_meta = 'gc_discussion_reactions_' . $discussion_id;
+
+    $reactions = get_post_meta( $discussion_id, $reaction_meta, true );
+    if ( ! is_array( $reactions ) ) {
+        $reactions = array();
+    }
+
+    if ( isset( $reactions[ $user_id ] ) ) {
+        unset( $reactions[ $user_id ] );
+    } else {
+        $reactions[ $user_id ] = time();
+    }
+
+    update_post_meta( $discussion_id, $reaction_meta, $reactions );
+
+    wp_safe_redirect( wp_get_referer() ?: home_url( '/' ) );
+    exit;
+} );
+
+/**
+ * Get reaction count for a discussion
+ */
+if ( ! function_exists( 'gc_get_discussion_reaction_count' ) ) :
+    function gc_get_discussion_reaction_count( $discussion_id ) {
+        $reaction_meta = 'gc_discussion_reactions_' . $discussion_id;
+        $reactions     = get_post_meta( $discussion_id, $reaction_meta, true );
+        return is_array( $reactions ) ? count( $reactions ) : 0;
+    }
+endif;
+
+/**
+ * Check if current user has reacted to a discussion
+ */
+if ( ! function_exists( 'gc_user_reacted_to_discussion' ) ) :
+    function gc_user_reacted_to_discussion( $discussion_id ) {
+        if ( ! is_user_logged_in() ) {
+            return false;
+        }
+        $reaction_meta = 'gc_discussion_reactions_' . $discussion_id;
+        $reactions     = get_post_meta( $discussion_id, $reaction_meta, true );
+        return is_array( $reactions ) && isset( $reactions[ get_current_user_id() ] );
+    }
 endif;
 
 /**

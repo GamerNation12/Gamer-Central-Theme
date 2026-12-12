@@ -2578,3 +2578,219 @@ body.light .community-discussion-page .discussion-header {
 body.light .community-discussion-page .discussion-title { color: #0f172a; }
 body.light .community-discussion-page .discussion-meta { color: #64748b; }
 body.light .community-discussion-page .discussion-content { color: #334155; }
+
+/* Discussion reactions */
+.discussion-reactions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gamer-border);
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.reaction-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--gamer-border);
+    background: var(--gamer-bg);
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.reaction-btn:hover {
+    border-color: var(--gamer-primary);
+    color: #fff;
+    background: var(--gamer-primary);
+}
+
+.reaction-btn.reacted {
+    border-color: var(--gamer-primary);
+    background: var(--gamer-primary);
+    color: #fff;
+}
+
+.reaction-count {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-left: 4px;
+}
+
+/* Edit/Delete action links */
+.discussion-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.discussion-actions a {
+    color: var(--gamer-accent);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid var(--gamer-border);
+    border-radius: 6px;
+    transition: all var(--transition-speed) ease;
+}
+
+.discussion-actions a:hover {
+    color: #fff;
+    background: var(--gamer-primary);
+    border-color: var(--gamer-primary);
+}
+
+.discussion-actions a.delete {
+    color: #ef4444;
+    border-color: #ef4444;
+}
+
+.discussion-actions a.delete:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+}
+
+/* Reply form (comments) */
+.discussion-replies {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gamer-border);
+}
+
+.reply-form-wrap {
+    background: var(--gamer-surface);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.reply-form-wrap h3 {
+    font-size: 18px;
+    margin: 0 0 16px;
+    color: #ffffff;
+}
+
+.reply-form-wrap textarea {
+    width: 100%;
+    min-height: 100px;
+    background: var(--gamer-bg);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    color: #f3f4f6;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+.reply-form-wrap button {
+    padding: 8px 20px;
+    background: var(--gamer-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--gamer-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-speed) ease;
+}
+
+.reply-form-wrap button:hover {
+    background: var(--gamer-accent);
+}
+
+.reply-list {
+    margin-top: 24px;
+}
+
+.reply-item {
+    background: var(--gamer-surface);
+    border: 1px solid var(--gamer-border);
+    border-radius: var(--gamer-radius);
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.reply-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+.reply-item-author {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.reply-item-content {
+    color: #e5e7eb;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.reply-item-actions a {
+    color: var(--gamer-accent);
+    text-decoration: none;
+    font-size: 12px;
+    margin-right: 12px;
+}
+
+body.light .discussion-reactions,
+body.light .reply-form-wrap,
+body.light .reply-item {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.light .reaction-btn {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #64748b !important;
+}
+
+body.light .reaction-btn.reacted {
+    background: #3b82f6 !important;
+    border-color: #3b82f6 !important;
+    color: #fff !important;
+}
+
+body.light .reply-form-wrap textarea {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+}
+
+body.light .reply-item {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+
+body.light .reply-item-content { color: #334155 !important; }
+body.light .reply-item-header { color: #64748b !important; }
+body.light .reply-item-author { color: #0f172a !important; }
+
+@media (max-width: 640px) {
+    .discussion-reactions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .discussion-actions {
+        flex-direction: column;
+    }
+    .discussion-actions a {
+        width: 100%;
+        text-align: center;
+    }
+}
