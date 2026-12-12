@@ -1,5 +1,6 @@
 <?php
 error_log('GC_DEBUG: functions.php loaded');
+echo '<div style="background:#0000ff;color:#ffffff;padding:16px;margin-bottom:16px;border-radius:4px;font-size:20px;font-weight:bold;text-align:center;">GC_DEBUG: functions.php IS LOADING - SHORTCODES WILL FOLLOW</div>';
 if ( ! defined( '_S_VERSION' ) ) {
     define( '_S_VERSION', '3.7' );
 }
@@ -137,7 +138,7 @@ if ( ! function_exists( 'gc_start_discussion_form' ) ) :
 
         ob_start();
         ?>
-        <div style="background:#f472b6;color:#fff;padding:8px;margin-bottom:8px;border-radius:4px;font-size:12px;font-family:monospace;">GC_DEBUG: gc_start_discussion_form rendering</div>
+        <div style="background:#ff0000;color:#ffffff;padding:16px;margin-bottom:16px;border-radius:4px;font-size:16px;font-weight:bold;text-align:center;">GC_DEBUG: gc_start_discussion_form SHORTCODE IS RENDERING - CREATE DISCUSSION FORM BELOW</div>
         <script>console.log('GC_DEBUG: gc_start_discussion_form shortcode rendered');</script>
         <?php echo $message; ?>
         <div class="discussion-form-wrap">
@@ -181,12 +182,12 @@ if ( ! function_exists( 'gc_discussions_list_shortcode' ) ) :
         ) );
 
         if ( empty( $discussions ) ) {
-            return '<div style="background:#ef4444;color:#fff;padding:8px;margin-bottom:8px;border-radius:4px;font-size:12px;font-family:monospace;">GC_DEBUG: gc_discussions_list shortcode rendered - no discussions</div><script>console.log(\'GC_DEBUG: gc_discussions_list shortcode rendered - no discussions\');</script><p>No discussions yet. Be the first to start one!</p>';
+            return '<div style="background:#00ff00;color:#000000;padding:16px;margin-bottom:16px;border-radius:4px;font-size:16px;font-weight:bold;text-align:center;">GC_DEBUG: gc_discussions_list SHORTCODE IS RENDERING - NO DISCUSSIONS YET</div><script>console.log(\'GC_DEBUG: gc_discussions_list shortcode rendered - no discussions\');</script><p>No discussions yet. Be the first to start one!</p>';
         }
 
         ob_start();
         ?>
-        <div style="background:#22d3ee;color:#000;padding:8px;margin-bottom:8px;border-radius:4px;font-size:12px;font-family:monospace;">GC_DEBUG: gc_discussions_list shortcode rendered</div>
+        <div style="background:#00ff00;color:#000000;padding:16px;margin-bottom:16px;border-radius:4px;font-size:16px;font-weight:bold;text-align:center;">GC_DEBUG: gc_discussions_list SHORTCODE IS RENDERING - DISCUSSIONS LIST BELOW</div>
         <script>console.log('GC_DEBUG: gc_discussions_list shortcode rendered');</script>
         <div class="discussions-list">
             <?php foreach ( $discussions as $discussion ) : ?>
